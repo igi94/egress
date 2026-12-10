@@ -1,0 +1,98 @@
+{
+  "generator": "scripts/evaluate_showcase.mjs (SVG showcase overlays); src/pipeline/build_previews.py (legacy/blank WebP)",
+  "date": "2026-12-09",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL 1.0",
+  "licenseUrl": "https://www.openstreetmap.org/copyright",
+  "layers": [
+    "OSM routing roads",
+    "modeled scenario geometry",
+    "calculated initial road corridors"
+  ],
+  "territories": [
+    {
+      "territory": "paradise",
+      "datasetVersion": "2026-12-09-6c14cbaa",
+      "bounds": [
+        39.695532,
+        -121.791008,
+        39.844468,
+        -121.448992
+      ],
+      "generatedFrom": "3678b9f4dfa19886ce14144bf40101f0579ef2d0c3fc65aee636aee9241b0119",
+      "scenarios": [
+        "camp-fire",
+        "arterial-closure",
+        "urban-cordon",
+        "blank"
+      ],
+      "scenarioSourceIds": {
+        "camp-fire": [
+          "nist-tn2135"
+        ],
+        "arterial-closure": [],
+        "urban-cordon": [],
+        "blank": []
+      },
+      "showcaseScenarioChecksum": "0fcf241589ef210446e06d6551c602c58e0d302a9616a5b5b692120055adf730",
+      "showcaseFormat": "svg"
+    },
+    {
+      "territory": "villasimius",
+      "datasetVersion": "2026-12-09-e4b379c1",
+      "bounds": [
+        39.07617,
+        9.379715,
+        39.20383,
+        9.670285
+      ],
+      "generatedFrom": "8d366f5e4b2a40939e139b27470528c97acf19f128a506e2f8a7d78c37281a34",
+      "scenarios": [
+        "punta-molentis",
+        "coastal-closure",
+        "summer-emergency",
+        "blank"
+      ],
+      "scenarioSourceIds": {
+        "punta-molentis": [
+          "cfva-perimetri-2025",
+          "rainews-punta-molentis"
+        ],
+        "coastal-closure": [],
+        "summer-emergency": [],
+        "blank": []
+      },
+      "showcaseScenarioChecksum": "e4b379c134069dec3f541e2ad1dc4b01b947be6228546892182cf5771bf7b26f",
+      "showcaseFormat": "svg"
+    },
+    {
+      "territory": "monterosso",
+      "datasetVersion": "2026-12-09-51344032",
+      "bounds": [
+        44.118404,
+        9.589571,
+        44.171596,
+        9.720429
+      ],
+      "generatedFrom": "88f2986d638fc46aa3036ac182704e0102f267f8f4c76fcef500ab9df872d192",
+      "scenarios": [
+        "flood-2011",
+        "landslide",
+        "combined-disruption",
+        "blank"
+      ],
+      "scenarioSourceIds": {
+        "flood-2011": [
+          "liguria-alluvione-2011"
+        ],
+        "landslide": [
+          "ispra-idrogeo"
+        ],
+        "combined-disruption": [],
+        "blank": []
+      },
+      "showcaseScenarioChecksum": "51344032f63ca21a9359d5924b206584213ec0fca42e6eab1f7b677a8f5ba1b2",
+      "showcaseFormat": "svg"
+    }
+  ]
+}
