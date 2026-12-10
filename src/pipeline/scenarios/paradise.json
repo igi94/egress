@@ -1,0 +1,161 @@
+[
+ {
+  "id": "camp-fire",
+  "title": "Camp Fire 2018",
+  "icon": "🔥",
+  "type": "historically-inspired",
+  "desc": "Inspired by the 8 November 2018 Camp Fire: observed fire locations from 07:45 to 08:30 on the current road network.",
+  "origin": [
+   39.7596,
+   -121.6219
+  ],
+  "hazards": [
+   {
+    "kind": "fire",
+    "at": [
+     39.78108,
+     -121.57563
+    ],
+    "r": 600
+   },
+   {
+    "kind": "fire",
+    "at": [
+     39.75543,
+     -121.57058
+    ],
+    "r": 420
+   },
+   {
+    "kind": "fire",
+    "at": [
+     39.78865,
+     -121.57598
+    ],
+    "r": 380
+   },
+   {
+    "kind": "fire",
+    "at": [
+     39.75695,
+     -121.6008
+    ],
+    "r": 480
+   },
+   {
+    "kind": "fire",
+    "at": [
+     39.77626,
+     -121.57262
+    ],
+    "r": 510
+   },
+   {
+    "kind": "fire",
+    "at": [
+     39.78417,
+     -121.58918
+    ],
+    "r": 300
+   }
+  ],
+  "sourceIds": [
+   "nist-tn2135"
+  ],
+  "assumptions": [
+   "Circles are clusters of 91 timed fire observations (vegetation, spot and structure fire; embers excluded) from NIST TN 2135 Appendix F between 07:45 and 08:30, radius 300-600 m. They are not a fire perimeter and no spread is simulated.",
+   "Observations have uneven location accuracy; the source spreadsheet date column reads 2021, the event is 8 November 2018.",
+   "The current OpenStreetMap network post-dates the fire and is not the 2018 network. Start point is central Paradise."
+  ],
+  "referenceDate": "2018-11-08",
+  "aliases": [
+   "east-front"
+  ]
+ },
+ {
+  "id": "arterial-closure",
+  "title": "Main roads closed",
+  "icon": "🚧",
+  "type": "hypothetical",
+  "desc": "Clark Road and Skyway are closed south of the town: what is left of the way out.",
+  "origin": [
+   39.7596,
+   -121.6219
+  ],
+  "hazards": [
+   {
+    "kind": "roadname",
+    "name": "Clark Road",
+    "at": [
+     39.75,
+     -121.61
+    ],
+    "r": 6000
+   },
+   {
+    "kind": "roadname",
+    "name": "Skyway",
+    "at": [
+     39.745,
+     -121.645
+    ],
+    "r": 3500
+   }
+  ],
+  "assumptions": [
+   "Hypothetical simultaneous closure of mapped Clark Road and Skyway segments within the stated radius; no event or cause is implied.",
+   "Start point is central Paradise."
+  ],
+  "aliases": [
+   "skyway-cut"
+  ],
+  "sourceIds": [],
+  "referenceDate": null
+ },
+ {
+  "id": "urban-cordon",
+  "title": "Town centre closed",
+  "icon": "⛔",
+  "type": "hypothetical",
+  "desc": "A closed zone covers the town centre; a resident just south must find a way around.",
+  "origin": [
+   39.748,
+   -121.626
+  ],
+  "hazards": [
+   {
+    "kind": "zone",
+    "at": [
+     39.76,
+     -121.6215
+    ],
+    "r": 1000
+   }
+  ],
+  "assumptions": [
+   "Hypothetical 1 km public-safety closure of the centre; no event is implied.",
+   "Start point is just south of the closed zone."
+  ],
+  "aliases": [
+   "cordon"
+  ],
+  "sourceIds": [],
+  "referenceDate": null
+ },
+ {
+  "id": "blank",
+  "title": "Blank map",
+  "icon": "＋",
+  "type": "blank",
+  "desc": "Choose your position and add your own obstacles.",
+  "origin": null,
+  "hazards": [],
+  "sourceIds": [],
+  "assumptions": [],
+  "referenceDate": null,
+  "aliases": [
+   "blank",
+   "baseline"
+  ]
+ }
+]

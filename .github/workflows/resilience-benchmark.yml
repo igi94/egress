@@ -1,0 +1,61 @@
+name: Resilience benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/resilience-benchmark.yml'
+      - 'web/resilience*.js'
+      - 'web/app.js'
+      - 'tests/resilience_benchmark.mjs'
+      - 'scripts/site_build.mjs'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/resilience-benchmark.yml'
+      - 'web/resilience*.js'
+      - 'web/app.js'
+      - 'tests/resilience_benchmark.mjs'
+      - 'scripts/site_build.mjs'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Run three repetitions on all three territories
+        run: node tests/resilience_benchmark.mjs --reps=3 --out="$RUNNER_TEMP/resilience-benchmark.json"
+      - name: Verify all reported outcome metrics against the pre-review benchmark
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const before=JSON.parse(readFileSync('reports/resilience_benchmark.json','utf8'));
+          const after=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/resilience-benchmark.json','utf8'));
+          assert.equal(after.repetitions,3);
+          assert.equal(after.results.length,12);
+          assert.deepEqual(after.data_checksums_sha256,before.data_checksums_sha256);
+          for(const row of after.results){
+            const old=before.results.find(x=>x.territory===row.territory&&x.scenario===row.scenario);
+            assert.ok(old, row.territory+'/'+row.scenario);
+            assert.equal(row.status,'complete'); assert.equal(row.ledger,'verified');
+            assert.equal(row.total_ms.n,3);
+            assert.deepEqual(row.per_metric,old.per_metric,row.territory+'/'+row.scenario+' outcomes changed');
+          }
+          console.log('All 12 scenarios, all eight measures, three repetitions and input checksums verified.');
+          JS
+      - name: Retain corrected benchmark report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: resilience-benchmark-reviewed
+          path: ${{ runner.temp }}/resilience-benchmark*.json
+          if-no-files-found: warn
+          retention-days: 7

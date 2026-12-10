@@ -1,0 +1,22 @@
+import {makeRelationGraph,layoutRelations} from "../web/relation-view.js";
+const fixture={nodes:[[10],[11],[12],[13],[14],[15],[16],[17],[18],[19],[20],[21],[22],[23],[24]],from:Array.from({length:14},(_,i)=>i),to:Array.from({length:14},(_,i)=>i+1),names:Array(14).fill("Main road"),closed:[1,...Array(13).fill(0)],blocked:Array(15).fill(0),isolated:[1,...Array(14).fill(0)],routeEdges:Array.from({length:13},(_,i)=>i+1),routeNodes:Array.from({length:14},(_,i)=>i+1),origin:1,hazards:[{id:"h",label:"Fire",segment:{id:"s",label:"Closed road",u:0,v:1}}],exits:[{i:14,name:"Exit"}],assets:[{id:"a",label:"House",category:"building",isolated:true,access:[{i:0}],zone:"z"}],zones:[{id:"z",junctions:[0]}]};
+const g=makeRelationGraph(fixture);
+const check=(x,m)=>{if(!x)throw Error(m)};
+check(g.nodes.some(n=>n.key==="segment:s"&&n.state==="blocked"),"blocked segment");
+check(g.nodes.some(n=>n.key==="junction:11"&&n.state==="route"),"route start");
+check(g.edges.some(e=>e.from==="hazard:h"&&e.to==="segment:s"&&e.relation==="Blocks"),"actual hazard relation");
+const path=g.edges.filter(e=>e.state==="route"&&e.path).flatMap(e=>e.path);
+check(JSON.stringify(path)===JSON.stringify(fixture.routeEdges),"complete directed route");
+check(path.every(k=>!fixture.closed[k]),"no blocked path");
+check(g.edges.filter(e=>e.path).every(e=>e.path.every((k,j)=>j===0||fixture.to[e.path[j-1]]===fixture.from[k])),"compressed path continuity");
+check(g.edges.every(e=>g.nodes.some(n=>n.key===e.from)&&g.nodes.some(n=>n.key===e.to)),"valid endpoints");
+check(g.edges.some(e=>e.from==="asset:a"&&e.to==="junction:10"),"actual mapped access");
+const p=layoutRelations(g.nodes,g.edges);
+check(p.every(n=>Number.isFinite(n.x)&&n.x>=27&&n.x<=333&&n.y>=27&&n.y<=383),"layout bounds");
+check(JSON.stringify(p)===JSON.stringify(layoutRelations(g.nodes,g.edges)),"deterministic layout");
+const previous=new Map(p.map(n=>[n.key,{x:n.x,y:n.y}]));
+const extra={key:"junction:99",kind:"junction",id:99,label:"Extra",priority:0};
+const p2=layoutRelations([...g.nodes,extra],g.edges,previous);
+check(p.every(n=>p2.find(m=>m.key===n.key).x===n.x&&p2.find(m=>m.key===n.key).y===n.y),"stable existing positions");
+
+console.log("Relation projection: 11 assertions passed");

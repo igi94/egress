@@ -1,0 +1,637 @@
+{
+  "format": 1,
+  "origin": "Egress bundled Relate WASM base-territory build (blank scenario); replayed through native Relate",
+  "native_relate_version": "1.5.0",
+  "stores": [
+    {
+      "territory": "paradise",
+      "scenario": "blank",
+      "dataset_version": "2026-12-09-6bbe1419",
+      "file": "paradise.rl",
+      "bytes": 42192896,
+      "sha256": "86545d92cb03c0b44c79d03902fb75bf176f5b82ea320f85d05ac76a6ee797c8",
+      "journal_statements": 126,
+      "graph_counts": {
+        "junctions": 31758,
+        "segments": 63919,
+        "exits": 8
+      },
+      "modeled_impact": {
+        "buildings": {
+          "value": 0,
+          "unit": "sites",
+          "availability": "partial",
+          "definition": "Mapped buildings losing all baseline road access to model exits",
+          "source": "Asset / ACCESSES and directed reachability"
+        },
+        "services": {
+          "value": 0,
+          "unit": "sites",
+          "availability": "partial",
+          "definition": "Mapped service sites losing all baseline road access to model exits",
+          "source": "Asset / ACCESSES and directed reachability"
+        },
+        "responders": {
+          "value": 0,
+          "unit": "sites",
+          "availability": "available",
+          "definition": "Mapped sites no longer reachable from mapped responder sources",
+          "source": "Asset / ACCESSES and directed reachability"
+        },
+        "zones": {
+          "value": 0,
+          "unit": "areas",
+          "availability": "available",
+          "definition": "Census areas containing newly isolated road nodes",
+          "source": "CensusBlock / CONTAINS"
+        },
+        "residents_in_affected_areas": {
+          "value": 0,
+          "year": 2020,
+          "coverage": "Whole census blocks intersecting the paradise analysis bounds. 438 of 498 zones have modeled road nodes.",
+          "definition": "Whole-area census population, not people isolated",
+          "source": "CensusBlock / CONTAINS"
+        }
+      },
+      "native_relate_version": "1.5.0",
+      "checks": [
+        {
+          "name": "node_count",
+          "query": "MATCH (n) RETURN count(n) AS n",
+          "rows": 1,
+          "sha256": "e28a3b5185aae481e2bd3dcc388d052d54fc9a68c6606cbe7e6062f9583625c9"
+        },
+        {
+          "name": "relationship_count",
+          "query": "MATCH ()-[r]->() RETURN count(r) AS n",
+          "rows": 1,
+          "sha256": "bdc55519b11b46179e915563a00ac08b1a5161eb2c44b5d43fdfa8aa873af59e"
+        },
+        {
+          "name": "dataset",
+          "query": "MATCH (d:Dataset) RETURN d.territory_id AS territory,d.version AS version ORDER BY territory",
+          "rows": 1,
+          "sha256": "3019caa7dfb42b6a24ac623a9a34c571b448b8098af69338ba8f4229c18adec3"
+        },
+        {
+          "name": "junctions",
+          "query": "MATCH (j:Junction) RETURN j.i AS i,j.id AS id,j.lat AS lat,j.lon AS lon,j.risk AS risk,j.blocked AS blocked,coalesce(j.isolated,false) AS isolated ORDER BY i",
+          "rows": 31758,
+          "sha256": "0a4663eb35e70c564240d1752478173dc56101c639f8f9b2313187e0c77f0b74"
+        },
+        {
+          "name": "roads",
+          "query": "MATCH (a:Junction)-[r:ROAD]->(b:Junction) RETURN r.k AS k,r.stable_id AS id,a.i AS u,b.i AS v,r.length AS length,r.time AS time,r.highway AS highway,r.name AS name,r.blocked AS blocked ORDER BY k",
+          "rows": 63919,
+          "sha256": "122068b928160aa583921ee13ddc509db4da9c421a52fbb967e4d648cf2d8e1e"
+        },
+        {
+          "name": "assets",
+          "query": "MATCH (a:Asset) RETURN a.id AS id,a.kind AS kind,a.name AS name,a.building AS building,a.service AS service,a.source_id AS source,a.isolated AS isolated,a.response_lost AS response_lost ORDER BY id",
+          "rows": 1611,
+          "sha256": "39d756c6618003bf992efceedfe3a61fe42a5cb1fe746208b117a1bbaea20a09"
+        },
+        {
+          "name": "access",
+          "query": "MATCH (a:Asset)-[r:ACCESSES]->(j:Junction) RETURN a.id AS asset,j.i AS i,r.metres AS metres,r.method AS method,r.confidence AS confidence ORDER BY asset,i",
+          "rows": 1510,
+          "sha256": "bd8ed24baeac68c771c5ecf221555f99a0f73c6213786b44a1736644d32a98b8"
+        },
+        {
+          "name": "census",
+          "query": "MATCH (z:CensusBlock) RETURN z.id AS id,z.population AS population,z.reference_year AS year,z.source_id AS source ORDER BY id",
+          "rows": 498,
+          "sha256": "fe820d5d20fc6448b92afd1f6e352a34202cf5853ec579a8dbc404eadfb14f92"
+        },
+        {
+          "name": "contains",
+          "query": "MATCH (z:CensusBlock)-[:CONTAINS]->(j:Junction) RETURN z.id AS zone,j.i AS i ORDER BY zone,i",
+          "rows": 23731,
+          "sha256": "0443dbcc229dce5920ab728796d7ff9f3f8ac9d0baa93753e4f1f527ce9aac43"
+        },
+        {
+          "name": "contains_assets",
+          "query": "MATCH (z:CensusBlock)-[:CONTAINS_ASSET]->(a:Asset) RETURN z.id AS zone,a.id AS asset ORDER BY zone,asset",
+          "rows": 1611,
+          "sha256": "39108899c301e52c8eb1d10dc98a191e19deb380c7e271b0f2176cbb5bc93b24"
+        },
+        {
+          "name": "exits",
+          "query": "MATCH (e:Exit)-[:AT]->(j:Junction) RETURN e.name AS name,e.side AS side,j.i AS i ORDER BY i,name,side",
+          "rows": 8,
+          "sha256": "cca0e8a2bf32cf89ca9d6df6190f2d838fd6239a9962c652638025a271e8cdab"
+        },
+        {
+          "name": "hazards",
+          "query": "MATCH (h:Hazard) RETURN h.id AS id,h.kind AS kind,h.label AS label,h.scenario_id AS scenario,h.shape AS shape,h.geom AS geometry,h.ks AS segments ORDER BY id",
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "affected",
+          "query": "MATCH (h:Hazard)-[r:AFFECTS]->(j:Junction) RETURN h.id AS hazard,j.i AS i,r.core AS core,r.w AS risk ORDER BY hazard,i",
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "blocked_segments",
+          "query": "MATCH (h:Hazard)-[:BLOCKS]->(s:ClosureSegment)-[:FROM]->(a:Junction),(s)-[:TO]->(b:Junction) RETURN h.id AS hazard,s.k AS k,s.stable_id AS segment,a.i AS u,b.i AS v ORDER BY hazard,k",
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "route",
+          "query": "MATCH (r:Route)-[s:STEP]->(j:Junction) RETURN s.n AS n,j.i AS i,r.time AS time,r.length AS length ORDER BY n",
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "sources",
+          "query": "MATCH (d:Dataset)-[:USES]->(s:Source) RETURN s.id AS id,s.license AS license,s.attribution AS attribution,s.usage AS usage,s.redistributable AS redistributable ORDER BY id",
+          "rows": 6,
+          "sha256": "a958350f8e13cfcbd3b16e951ea0ed38252880b2616a26e4f038c6112c9ed2d9"
+        },
+        {
+          "name": "asset_sources",
+          "query": "MATCH (a:Asset)-[:FROM_SOURCE]->(s:Source) RETURN a.id AS id,s.id AS source ORDER BY id,source",
+          "rows": 1611,
+          "sha256": "5fce83e5f2aa433ac5825f0a9024d935d92b87a8aa0c3ab5ef4f04846a08b57c"
+        },
+        {
+          "name": "census_sources",
+          "query": "MATCH (z:CensusBlock)-[:FROM_SOURCE]->(s:Source) RETURN z.id AS id,s.id AS source ORDER BY id,source",
+          "rows": 498,
+          "sha256": "405537837bceea704650faef4ee590163e05c4ede72730d06adce23b7578be09"
+        },
+        {
+          "name": "hazard_sources",
+          "query": "MATCH (h:Hazard)-[:FROM_SOURCE]->(s:Source) RETURN h.id AS id,s.id AS source ORDER BY id,source",
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "context_metrics",
+          "query": "MATCH (d:Dataset)-[:HAS_METRIC]->(m:ContextMetric)-[:FROM_SOURCE]->(s:Source) RETURN m.id AS id,m.value AS value,m.unit AS unit,m.period AS period,s.id AS source ORDER BY id,source",
+          "rows": 3,
+          "sha256": "c1658c5067356d9962d3f79ed34ee704cd45a90d703348d3d88d303c0ffdca76"
+        },
+        {
+          "name": "context_layers",
+          "query": "MATCH (d:Dataset)-[:HAS_LAYER]->(l:ContextLayer) RETURN l.id AS id,l.source_id AS source,l.polygons AS polygons ORDER BY id",
+          "rows": 1,
+          "sha256": "b93a6476eba922fcacd8a5cc1c65a9013c14851c1192edabf126e860af368c66"
+        },
+        {
+          "name": "transport_nodes",
+          "query": "MATCH (t:TransportNode) RETURN t.id AS id,t.mode AS mode,t.kind AS kind,t.name AS name,t.road_links AS road_links,t.status AS status ORDER BY id",
+          "rows": 4,
+          "sha256": "ccd032cb08c44e2259c424047f304dbe13260118738a8a2bb4945acdbb85ed22"
+        },
+        {
+          "name": "transport_access",
+          "query": "MATCH (t:TransportNode)-[r:ROAD_ACCESS]->(j:Junction) RETURN t.id AS id,j.i AS i,r.metres AS metres ORDER BY id,i",
+          "rows": 7,
+          "sha256": "2297b2caf39c2ba72e83be0bf47ace33cb578663cfa9deb1093c9d99c1cc0563"
+        },
+        {
+          "name": "rail_edges",
+          "query": "MATCH (a:RailNode)-[r:RAIL]->(b:RailNode) RETURN r.k AS k,a.i AS u,b.i AS v,r.length AS length,r.tunnel AS tunnel,r.auxiliary AS auxiliary ORDER BY k",
+          "rows": 55,
+          "sha256": "51d99e99371b684fe1147aeee99b14784f91b89a76003f32103ae69eb156f074"
+        },
+        {
+          "name": "transport_sources",
+          "query": "MATCH (t:TransportNode)-[:FROM_SOURCE]->(s:Source) RETURN t.id AS id,s.id AS source ORDER BY id",
+          "rows": 4,
+          "sha256": "063bf3d2e1e13a571646b109c2a41a26cd90fe6bbb060a51535597409e4db42e"
+        },
+        {
+          "name": "gaps",
+          "query": "MATCH (d:Dataset)-[:HAS_GAP]->(g:DataGap) RETURN g.item AS item,g.capability AS capability,g.reason AS reason ORDER BY item,capability,reason",
+          "rows": 4,
+          "sha256": "057471326f876151a71bd02dbdd12aec95fecf9f23efd877f1767c9fa4f1524d"
+        }
+      ]
+    },
+    {
+      "territory": "villasimius",
+      "scenario": "blank",
+      "dataset_version": "2026-12-09-3098d85a",
+      "file": "villasimius.rl",
+      "bytes": 14548992,
+      "sha256": "0d4e97376c5809a90c53481427f2adff8ce0e15f84550fb93f866901ef0b31fa",
+      "journal_statements": 80,
+      "graph_counts": {
+        "junctions": 8153,
+        "segments": 15692,
+        "exits": 5
+      },
+      "modeled_impact": {
+        "buildings": {
+          "value": 0,
+          "unit": "sites",
+          "availability": "partial",
+          "definition": "Mapped buildings losing all baseline road access to model exits",
+          "source": "Asset / ACCESSES and directed reachability"
+        },
+        "services": {
+          "value": 0,
+          "unit": "sites",
+          "availability": "partial",
+          "definition": "Mapped service sites losing all baseline road access to model exits",
+          "source": "Asset / ACCESSES and directed reachability"
+        },
+        "responders": {
+          "value": 0,
+          "unit": "sites",
+          "availability": "available",
+          "definition": "Mapped sites no longer reachable from mapped responder sources",
+          "source": "Asset / ACCESSES and directed reachability"
+        },
+        "zones": {
+          "value": 0,
+          "unit": "areas",
+          "availability": "available",
+          "definition": "Census areas containing newly isolated road nodes",
+          "source": "CensusBlock / CONTAINS"
+        },
+        "residents_in_affected_areas": {
+          "value": 0,
+          "year": 2021,
+          "coverage": "Whole census sections of the municipality. 77 of 121 zones have modeled road nodes.",
+          "definition": "Whole-area census population, not people isolated",
+          "source": "CensusBlock / CONTAINS"
+        }
+      },
+      "native_relate_version": "1.5.0",
+      "checks": [
+        {
+          "name": "node_count",
+          "query": "MATCH (n) RETURN count(n) AS n",
+          "rows": 1,
+          "sha256": "57ba3b50ad53395a7eb636713cf35b1b3d470cdbaaf311ca3e25916d32aa469a"
+        },
+        {
+          "name": "relationship_count",
+          "query": "MATCH ()-[r]->() RETURN count(r) AS n",
+          "rows": 1,
+          "sha256": "4b0e3de570c754af6bdfd13e3edc217d0fa8616402329713eaaef5d6c0060cd3"
+        },
+        {
+          "name": "dataset",
+          "query": "MATCH (d:Dataset) RETURN d.territory_id AS territory,d.version AS version ORDER BY territory",
+          "rows": 1,
+          "sha256": "218de09db6ade777b3d7d8c08e7f8dd96d3f272cd9721c4ae7fda174da9b1eef"
+        },
+        {
+          "name": "junctions",
+          "query": "MATCH (j:Junction) RETURN j.i AS i,j.id AS id,j.lat AS lat,j.lon AS lon,j.risk AS risk,j.blocked AS blocked,coalesce(j.isolated,false) AS isolated ORDER BY i",
+          "rows": 8153,
+          "sha256": "21503eaa4a34176abe4aaab6367a3ca927702c8e89cb5903fa120fa5db8ee671"
+        },
+        {
+          "name": "roads",
+          "query": "MATCH (a:Junction)-[r:ROAD]->(b:Junction) RETURN r.k AS k,r.stable_id AS id,a.i AS u,b.i AS v,r.length AS length,r.time AS time,r.highway AS highway,r.name AS name,r.blocked AS blocked ORDER BY k",
+          "rows": 15692,
+          "sha256": "766ccf90544f207f1b3824375baf35bf1f7adf0901b2a7cf8634e697fb84a829"
+        },
+        {
+          "name": "assets",
+          "query": "MATCH (a:Asset) RETURN a.id AS id,a.kind AS kind,a.name AS name,a.building AS building,a.service AS service,a.source_id AS source,a.isolated AS isolated,a.response_lost AS response_lost ORDER BY id",
+          "rows": 3702,
+          "sha256": "763972aedff14bcd700a62b9e187b7a2a6772852b970049b7cbfd1630abce2f2"
+        },
+        {
+          "name": "access",
+          "query": "MATCH (a:Asset)-[r:ACCESSES]->(j:Junction) RETURN a.id AS asset,j.i AS i,r.metres AS metres,r.method AS method,r.confidence AS confidence ORDER BY asset,i",
+          "rows": 3296,
+          "sha256": "075b145d5cb071aed395236b9cf7f92d6e2fbb26eba9e64c12b72c7139be4236"
+        },
+        {
+          "name": "census",
+          "query": "MATCH (z:CensusBlock) RETURN z.id AS id,z.population AS population,z.reference_year AS year,z.source_id AS source ORDER BY id",
+          "rows": 121,
+          "sha256": "3e55238f605a36937c10036a331b68d45fa13a1c15f22488d82f5d9b6beca0ba"
+        },
+        {
+          "name": "contains",
+          "query": "MATCH (z:CensusBlock)-[:CONTAINS]->(j:Junction) RETURN z.id AS zone,j.i AS i ORDER BY zone,i",
+          "rows": 4431,
+          "sha256": "4bfeddc86964f1fd1631902b40370eba24dd7bb53616b722526fe49ae06864da"
+        },
+        {
+          "name": "contains_assets",
+          "query": "MATCH (z:CensusBlock)-[:CONTAINS_ASSET]->(a:Asset) RETURN z.id AS zone,a.id AS asset ORDER BY zone,asset",
+          "rows": 3217,
+          "sha256": "c0398a55506783fba77ec5f46a3e89b35aa2377c2c82664258047bfe14a95683"
+        },
+        {
+          "name": "exits",
+          "query": "MATCH (e:Exit)-[:AT]->(j:Junction) RETURN e.name AS name,e.side AS side,j.i AS i ORDER BY i,name,side",
+          "rows": 5,
+          "sha256": "f81a577782ba1af87e77ffba9738b45fd4ea600d772a1e74202ef400f8c48923"
+        },
+        {
+          "name": "hazards",
+          "query": "MATCH (h:Hazard) RETURN h.id AS id,h.kind AS kind,h.label AS label,h.scenario_id AS scenario,h.shape AS shape,h.geom AS geometry,h.ks AS segments ORDER BY id",
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "affected",
+          "query": "MATCH (h:Hazard)-[r:AFFECTS]->(j:Junction) RETURN h.id AS hazard,j.i AS i,r.core AS core,r.w AS risk ORDER BY hazard,i",
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "blocked_segments",
+          "query": "MATCH (h:Hazard)-[:BLOCKS]->(s:ClosureSegment)-[:FROM]->(a:Junction),(s)-[:TO]->(b:Junction) RETURN h.id AS hazard,s.k AS k,s.stable_id AS segment,a.i AS u,b.i AS v ORDER BY hazard,k",
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "route",
+          "query": "MATCH (r:Route)-[s:STEP]->(j:Junction) RETURN s.n AS n,j.i AS i,r.time AS time,r.length AS length ORDER BY n",
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "sources",
+          "query": "MATCH (d:Dataset)-[:USES]->(s:Source) RETURN s.id AS id,s.license AS license,s.attribution AS attribution,s.usage AS usage,s.redistributable AS redistributable ORDER BY id",
+          "rows": 6,
+          "sha256": "172653b4faf78f012fcaf637999e1a9dba04ea566c2ba95bc01a3e7c18886ae9"
+        },
+        {
+          "name": "asset_sources",
+          "query": "MATCH (a:Asset)-[:FROM_SOURCE]->(s:Source) RETURN a.id AS id,s.id AS source ORDER BY id,source",
+          "rows": 3702,
+          "sha256": "5cd83339d15541f6b334680c533939f71433a1381af1bcc43b17de6a3cc747be"
+        },
+        {
+          "name": "census_sources",
+          "query": "MATCH (z:CensusBlock)-[:FROM_SOURCE]->(s:Source) RETURN z.id AS id,s.id AS source ORDER BY id,source",
+          "rows": 121,
+          "sha256": "a354ee6e43a512896529fc8f758fd81471266d0e8ec134f408a8249523c724ac"
+        },
+        {
+          "name": "hazard_sources",
+          "query": "MATCH (h:Hazard)-[:FROM_SOURCE]->(s:Source) RETURN h.id AS id,s.id AS source ORDER BY id,source",
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "context_metrics",
+          "query": "MATCH (d:Dataset)-[:HAS_METRIC]->(m:ContextMetric)-[:FROM_SOURCE]->(s:Source) RETURN m.id AS id,m.value AS value,m.unit AS unit,m.period AS period,s.id AS source ORDER BY id,source",
+          "rows": 68,
+          "sha256": "4f878c985fc58de1b687a18a7f19c16f853c5cc1b660caba84e9608808185c3e"
+        },
+        {
+          "name": "context_layers",
+          "query": "MATCH (d:Dataset)-[:HAS_LAYER]->(l:ContextLayer) RETURN l.id AS id,l.source_id AS source,l.polygons AS polygons ORDER BY id",
+          "rows": 1,
+          "sha256": "130fa0d76b57c1839afe02e90bae06c177693a2bd2586b1f9cc8dd2b46e38f44"
+        },
+        {
+          "name": "transport_nodes",
+          "query": "MATCH (t:TransportNode) RETURN t.id AS id,t.mode AS mode,t.kind AS kind,t.name AS name,t.road_links AS road_links,t.status AS status ORDER BY id",
+          "rows": 2,
+          "sha256": "286b1347ada6e085ab776b52cb123805992e0f0255d5a1b0e0c0a539a643f9b6"
+        },
+        {
+          "name": "transport_access",
+          "query": "MATCH (t:TransportNode)-[r:ROAD_ACCESS]->(j:Junction) RETURN t.id AS id,j.i AS i,r.metres AS metres ORDER BY id,i",
+          "rows": 4,
+          "sha256": "72dc26943db79cc458cb1498ce6db6974568b5893a3b1e6aa69a6891d6d85e9a"
+        },
+        {
+          "name": "rail_edges",
+          "query": "MATCH (a:RailNode)-[r:RAIL]->(b:RailNode) RETURN r.k AS k,a.i AS u,b.i AS v,r.length AS length,r.tunnel AS tunnel,r.auxiliary AS auxiliary ORDER BY k",
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "transport_sources",
+          "query": "MATCH (t:TransportNode)-[:FROM_SOURCE]->(s:Source) RETURN t.id AS id,s.id AS source ORDER BY id",
+          "rows": 2,
+          "sha256": "be9ac75ff54968c4a737aba116cae353a9f4d76c130a35d069ee45040c0ff45a"
+        },
+        {
+          "name": "gaps",
+          "query": "MATCH (d:Dataset)-[:HAS_GAP]->(g:DataGap) RETURN g.item AS item,g.capability AS capability,g.reason AS reason ORDER BY item,capability,reason",
+          "rows": 4,
+          "sha256": "53949d66cf132786fcec86402c4bc3d3e20bd3219e21d4eb0d16b3825cbbcb22"
+        }
+      ]
+    },
+    {
+      "territory": "monterosso",
+      "scenario": "blank",
+      "dataset_version": "2026-12-09-e36e9a8b",
+      "file": "monterosso.rl",
+      "bytes": 25427968,
+      "sha256": "16f4a227a556766437c81ef581b00b03947e2895b0d36ea6009aeaee3b67636c",
+      "journal_statements": 100,
+      "graph_counts": {
+        "junctions": 20101,
+        "segments": 39898,
+        "exits": 10
+      },
+      "modeled_impact": {
+        "buildings": {
+          "value": 0,
+          "unit": "sites",
+          "availability": "partial",
+          "definition": "Mapped buildings losing all baseline road access to model exits",
+          "source": "Asset / ACCESSES and directed reachability"
+        },
+        "services": {
+          "value": 0,
+          "unit": "sites",
+          "availability": "partial",
+          "definition": "Mapped service sites losing all baseline road access to model exits",
+          "source": "Asset / ACCESSES and directed reachability"
+        },
+        "responders": {
+          "value": 0,
+          "unit": "sites",
+          "availability": "available",
+          "definition": "Mapped sites no longer reachable from mapped responder sources",
+          "source": "Asset / ACCESSES and directed reachability"
+        },
+        "zones": {
+          "value": 0,
+          "unit": "areas",
+          "availability": "available",
+          "definition": "Census areas containing newly isolated road nodes",
+          "source": "CensusBlock / CONTAINS"
+        },
+        "residents_in_affected_areas": {
+          "value": 0,
+          "year": 2021,
+          "coverage": "Whole census sections of the municipality. 28 of 36 zones have modeled road nodes.",
+          "definition": "Whole-area census population, not people isolated",
+          "source": "CensusBlock / CONTAINS"
+        }
+      },
+      "native_relate_version": "1.5.0",
+      "checks": [
+        {
+          "name": "node_count",
+          "query": "MATCH (n) RETURN count(n) AS n",
+          "rows": 1,
+          "sha256": "c80038ba2a7f786b09a123d484b22da6e311a9cc08f9c34b2eb587128a074ccf"
+        },
+        {
+          "name": "relationship_count",
+          "query": "MATCH ()-[r]->() RETURN count(r) AS n",
+          "rows": 1,
+          "sha256": "81cee8d89f42b41a7a3050496a10099f2f521f339c7f375f05b150a24e80ca5e"
+        },
+        {
+          "name": "dataset",
+          "query": "MATCH (d:Dataset) RETURN d.territory_id AS territory,d.version AS version ORDER BY territory",
+          "rows": 1,
+          "sha256": "9993b897a57bdb584f2acb6911b837ec571e502e044aece3b1d8042f7c3fee08"
+        },
+        {
+          "name": "junctions",
+          "query": "MATCH (j:Junction) RETURN j.i AS i,j.id AS id,j.lat AS lat,j.lon AS lon,j.risk AS risk,j.blocked AS blocked,coalesce(j.isolated,false) AS isolated ORDER BY i",
+          "rows": 20101,
+          "sha256": "55602d19d3ff3cffd5ef518bc05f34f769762e3eb37f02137749ac246ddfd08f"
+        },
+        {
+          "name": "roads",
+          "query": "MATCH (a:Junction)-[r:ROAD]->(b:Junction) RETURN r.k AS k,r.stable_id AS id,a.i AS u,b.i AS v,r.length AS length,r.time AS time,r.highway AS highway,r.name AS name,r.blocked AS blocked ORDER BY k",
+          "rows": 39898,
+          "sha256": "0c5cca0d8a39b348b2ecdda25e77d28fa5cf1e5bac2e6d7574e418618e56554b"
+        },
+        {
+          "name": "assets",
+          "query": "MATCH (a:Asset) RETURN a.id AS id,a.kind AS kind,a.name AS name,a.building AS building,a.service AS service,a.source_id AS source,a.isolated AS isolated,a.response_lost AS response_lost ORDER BY id",
+          "rows": 1155,
+          "sha256": "cd5af91e55e7e97c37063a808806a3df4e8d9f24ff3919719044cb532d700714"
+        },
+        {
+          "name": "access",
+          "query": "MATCH (a:Asset)-[r:ACCESSES]->(j:Junction) RETURN a.id AS asset,j.i AS i,r.metres AS metres,r.method AS method,r.confidence AS confidence ORDER BY asset,i",
+          "rows": 975,
+          "sha256": "557e3e212a5894701ba67eba126d7e97865d6caa622b0b57b1f01d843ece9a53"
+        },
+        {
+          "name": "census",
+          "query": "MATCH (z:CensusBlock) RETURN z.id AS id,z.population AS population,z.reference_year AS year,z.source_id AS source ORDER BY id",
+          "rows": 36,
+          "sha256": "adbb264fee1fc691930ffffba017fc4eaed4af6273a28d96bfacd64d0229683d"
+        },
+        {
+          "name": "contains",
+          "query": "MATCH (z:CensusBlock)-[:CONTAINS]->(j:Junction) RETURN z.id AS zone,j.i AS i ORDER BY zone,i",
+          "rows": 2064,
+          "sha256": "b6a7c6854607c1b47c6481142ea663af95f916e668cf58dc9fcc45c3e2561a67"
+        },
+        {
+          "name": "contains_assets",
+          "query": "MATCH (z:CensusBlock)-[:CONTAINS_ASSET]->(a:Asset) RETURN z.id AS zone,a.id AS asset ORDER BY zone,asset",
+          "rows": 646,
+          "sha256": "d16addd4cdb5689e2543f02d90a4543efd771d0e4fb32e5fef99fb14137e5533"
+        },
+        {
+          "name": "exits",
+          "query": "MATCH (e:Exit)-[:AT]->(j:Junction) RETURN e.name AS name,e.side AS side,j.i AS i ORDER BY i,name,side",
+          "rows": 10,
+          "sha256": "a073f84ecfd6a7b28ac952ca75a24b893cbe1c960ace8c8764ffb44dcae9dab1"
+        },
+        {
+          "name": "hazards",
+          "query": "MATCH (h:Hazard) RETURN h.id AS id,h.kind AS kind,h.label AS label,h.scenario_id AS scenario,h.shape AS shape,h.geom AS geometry,h.ks AS segments ORDER BY id",
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "affected",
+          "query": "MATCH (h:Hazard)-[r:AFFECTS]->(j:Junction) RETURN h.id AS hazard,j.i AS i,r.core AS core,r.w AS risk ORDER BY hazard,i",
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "blocked_segments",
+          "query": "MATCH (h:Hazard)-[:BLOCKS]->(s:ClosureSegment)-[:FROM]->(a:Junction),(s)-[:TO]->(b:Junction) RETURN h.id AS hazard,s.k AS k,s.stable_id AS segment,a.i AS u,b.i AS v ORDER BY hazard,k",
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "route",
+          "query": "MATCH (r:Route)-[s:STEP]->(j:Junction) RETURN s.n AS n,j.i AS i,r.time AS time,r.length AS length ORDER BY n",
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "sources",
+          "query": "MATCH (d:Dataset)-[:USES]->(s:Source) RETURN s.id AS id,s.license AS license,s.attribution AS attribution,s.usage AS usage,s.redistributable AS redistributable ORDER BY id",
+          "rows": 5,
+          "sha256": "7d17622cc1183bb10819e7a03b9bfdf427153c53cf17fffa93a7da5a7a6ac516"
+        },
+        {
+          "name": "asset_sources",
+          "query": "MATCH (a:Asset)-[:FROM_SOURCE]->(s:Source) RETURN a.id AS id,s.id AS source ORDER BY id,source",
+          "rows": 1155,
+          "sha256": "c989c9cdb285adba7c232da36de2e14a2549e9dcecbd132165d660748e8bd4f0"
+        },
+        {
+          "name": "census_sources",
+          "query": "MATCH (z:CensusBlock)-[:FROM_SOURCE]->(s:Source) RETURN z.id AS id,s.id AS source ORDER BY id,source",
+          "rows": 36,
+          "sha256": "921363f9575a7996a5080f5dbad8b1b4e04bb04a9f49fa616abb93b99286b325"
+        },
+        {
+          "name": "hazard_sources",
+          "query": "MATCH (h:Hazard)-[:FROM_SOURCE]->(s:Source) RETURN h.id AS id,s.id AS source ORDER BY id,source",
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "context_metrics",
+          "query": "MATCH (d:Dataset)-[:HAS_METRIC]->(m:ContextMetric)-[:FROM_SOURCE]->(s:Source) RETURN m.id AS id,m.value AS value,m.unit AS unit,m.period AS period,s.id AS source ORDER BY id,source",
+          "rows": 23,
+          "sha256": "2da7a1c576621ddfb32163408084b627d62a64bd05ee4b1d561eda92df1bf2cf"
+        },
+        {
+          "name": "context_layers",
+          "query": "MATCH (d:Dataset)-[:HAS_LAYER]->(l:ContextLayer) RETURN l.id AS id,l.source_id AS source,l.polygons AS polygons ORDER BY id",
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "transport_nodes",
+          "query": "MATCH (t:TransportNode) RETURN t.id AS id,t.mode AS mode,t.kind AS kind,t.name AS name,t.road_links AS road_links,t.status AS status ORDER BY id",
+          "rows": 20,
+          "sha256": "d4ade0776d93a032a157eebeb7dd8ba2d1763ad97dac6b5fe98aca0b41ca4857"
+        },
+        {
+          "name": "transport_access",
+          "query": "MATCH (t:TransportNode)-[r:ROAD_ACCESS]->(j:Junction) RETURN t.id AS id,j.i AS i,r.metres AS metres ORDER BY id,i",
+          "rows": 20,
+          "sha256": "07ab3fa99f913e02bedb2cbc094548109474c59f54e87f2d4149f40d21659ad2"
+        },
+        {
+          "name": "rail_edges",
+          "query": "MATCH (a:RailNode)-[r:RAIL]->(b:RailNode) RETURN r.k AS k,a.i AS u,b.i AS v,r.length AS length,r.tunnel AS tunnel,r.auxiliary AS auxiliary ORDER BY k",
+          "rows": 717,
+          "sha256": "51f4398454139639608e3ae3dac1e7862e41f64cfed6b4ed83ce460054a49c07"
+        },
+        {
+          "name": "transport_sources",
+          "query": "MATCH (t:TransportNode)-[:FROM_SOURCE]->(s:Source) RETURN t.id AS id,s.id AS source ORDER BY id",
+          "rows": 20,
+          "sha256": "7d492921b7d4c70fd4571a475f2372378a97a0efb04a1de561731d887d757bae"
+        },
+        {
+          "name": "gaps",
+          "query": "MATCH (d:Dataset)-[:HAS_GAP]->(g:DataGap) RETURN g.item AS item,g.capability AS capability,g.reason AS reason ORDER BY item,capability,reason",
+          "rows": 6,
+          "sha256": "77422d4329c77ac03474ed5550c2a4f4ce6d5fc198806e68b7a039d61f8764c5"
+        }
+      ]
+    }
+  ]
+}

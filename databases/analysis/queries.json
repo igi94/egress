@@ -1,0 +1,850 @@
+{
+ "rank_restoration_pairs": {
+  "title": "Which two actions jointly recover the most access?",
+  "cypher": "MATCH (r:AnalysisRun {id:$run})-[:EVALUATED]->(c:AnalysisCandidate)-[:HAS_METRIC]->(m:AnalysisMetric {key:$metric}) WHERE r.status = 'verified' AND c.kind = 'restoration_pair' AND m.available = true RETURN c.id AS id, c.label AS label, m.recovered_count AS recovered, m.joint_extra AS joint_extra, m.overlap_count AS overlap, c.membership_status AS membership, c.action_key AS action_key ORDER BY recovered DESC, action_key ASC LIMIT $limit",
+  "params": [
+   "run",
+   "metric",
+   "limit"
+  ],
+  "note": "Summaries exist for every tested pair; exact membership only for materialized candidates."
+ },
+ "rank_interaction_pairs": {
+  "title": "Which pairs of actions only cause loss together?",
+  "cypher": "MATCH (r:AnalysisRun {id:$run})-[:EVALUATED]->(c:AnalysisCandidate)-[:HAS_METRIC]->(m:AnalysisMetric {key:$metric}) WHERE r.status = 'verified' AND c.kind = 'interaction_pair' AND m.available = true RETURN c.id AS id, c.label AS label, m.combined_only AS combined_only, m.both_increment AS both_increment, m.a_increment AS a_increment, m.b_increment AS b_increment, m.overlap_count AS overlap, m.background_loss AS background_loss, c.membership_status AS membership, c.action_key AS action_key ORDER BY combined_only DESC, both_increment DESC, action_key ASC LIMIT $limit",
+  "params": [
+   "run",
+   "metric",
+   "limit"
+  ],
+  "note": "Relative to a fixed background (the other active actions stay in force)."
+ },
+ "joint_only_assets": {
+  "title": "Which sites recover only when both selected actions are removed?",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate, run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:$metric})-[:JOINT_ONLY]->(a:Asset)-[acc:ACCESSES]->(j:Junction) OPTIONAL MATCH (a)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT a.id AS site, a.name AS name, j.id AS access_node, s.title AS source ORDER BY site, access_node SKIP $skip LIMIT $limit",
+  "params": [
+   "run",
+   "candidate",
+   "metric",
+   "skip",
+   "limit"
+  ],
+  "note": "Joint-only (restoration pair) or combined-only (interaction pair) members, with their original access junctions and source."
+ },
+ "joint_only_total": {
+  "title": "Distinct count of joint-only members",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate, run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:$metric})-[:JOINT_ONLY]->(t) RETURN count(DISTINCT t) AS distinct_members, count(t) AS relationships",
+  "params": [
+   "run",
+   "candidate",
+   "metric"
+  ],
+  "note": "Native DISTINCT count compared with the engine count."
+ },
+ "joint_only_nodes": {
+  "title": "Road nodes that change only together",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate, run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:'nodes'})-[:JOINT_ONLY]->(j:Junction) RETURN DISTINCT j.id AS node ORDER BY node SKIP $skip LIMIT $limit",
+  "params": [
+   "run",
+   "candidate",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "joint_only_zones": {
+  "title": "Census zones that change only together",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate, run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:'zones'})-[:JOINT_ONLY]->(z:CensusBlock) OPTIONAL MATCH (z)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT z.id AS zone, z.population AS population_context, s.title AS source ORDER BY zone SKIP $skip LIMIT $limit",
+  "params": [
+   "run",
+   "candidate",
+   "skip",
+   "limit"
+  ],
+  "note": "Whole-zone population is context, not people rescued."
+ },
+ "shared_sites": {
+  "title": "Which sites do two analyses share?",
+  "cypher": "MATCH (c1:AnalysisCandidate {id:$a, run_id:$run})-[:HAS_METRIC]->(m1:AnalysisMetric {key:$metric})-[:RECOVERS]->(a:Asset)<-[:RECOVERS]-(m2:AnalysisMetric {key:$metric})<-[:HAS_METRIC]-(c2:AnalysisCandidate {id:$b, run_id:$run}) RETURN count(DISTINCT a) AS common_sites",
+  "params": [
+   "run",
+   "a",
+   "b",
+   "metric"
+  ],
+  "note": "Both candidates must have complete materialized membership."
+ },
+ "shared_site_rows": {
+  "title": "Shared sites with access junctions and provenance",
+  "cypher": "MATCH (c1:AnalysisCandidate {id:$a, run_id:$run})-[:HAS_METRIC]->(m1:AnalysisMetric {key:$metric})-[:RECOVERS]->(a:Asset)<-[:RECOVERS]-(m2:AnalysisMetric {key:$metric})<-[:HAS_METRIC]-(c2:AnalysisCandidate {id:$b, run_id:$run}) MATCH (a)-[:ACCESSES]->(j:Junction) OPTIONAL MATCH (a)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT a.id AS site, j.id AS access_node, s.title AS source ORDER BY site, access_node SKIP $skip LIMIT $limit",
+  "params": [
+   "run",
+   "a",
+   "b",
+   "metric",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "still_blocked_segments": {
+  "title": "Which segments stay blocked after one action is removed?",
+  "cypher": "MATCH (a1:AnalysisAction {run_id:$run})-[:BLOCKED_SEGMENT]->(s:AnalysisSegment)<-[:BLOCKED_SEGMENT]-(a2:AnalysisAction {run_id:$run}) WHERE a1.hazard_id <> a2.hazard_id RETURN s.stable_id AS segment, s.physical_id AS physical_segment, a1.hazard_id AS removed, a2.hazard_id AS still_blocked_by ORDER BY segment, removed, still_blocked_by SKIP $skip LIMIT $limit",
+  "params": [
+   "run",
+   "skip",
+   "limit"
+  ],
+  "note": "Each row: removing `removed` does not reopen the directed segment because `still_blocked_by` also blocks it."
+ },
+ "remaining_blockers": {
+  "title": "Directed segments still directly blocked after selected removals",
+  "cypher": "MATCH (a:AnalysisAction {run_id:$run})-[:BLOCKED_SEGMENT]->(s:AnalysisSegment)<-[:BLOCKED_SEGMENT]-(b:AnalysisAction {run_id:$run}) WHERE a.hazard_id IN $removed AND NOT (b.hazard_id IN $removed) RETURN DISTINCT s.stable_id AS segment, b.hazard_id AS still_blocked_by ORDER BY segment, still_blocked_by SKIP $skip LIMIT $limit",
+  "params": [
+   "run",
+   "removed",
+   "skip",
+   "limit"
+  ],
+  "note": "Direct segment blockers only; endpoint junction closures are separate."
+ },
+ "remaining_blockers_total": {
+  "title": "Distinct directly blocked segments remaining",
+  "cypher": "MATCH (a:AnalysisAction {run_id:$run})-[:BLOCKED_SEGMENT]->(s:AnalysisSegment)<-[:BLOCKED_SEGMENT]-(b:AnalysisAction {run_id:$run}) WHERE a.hazard_id IN $removed AND NOT (b.hazard_id IN $removed) RETURN count(DISTINCT s) AS total",
+  "params": [
+   "run",
+   "removed"
+  ],
+  "note": "Direct segment blockers only."
+ },
+ "action_segments": {
+  "title": "Blocked segments of an action",
+  "cypher": "MATCH (a:AnalysisAction {id:$action, run_id:$run})-[:BLOCKED_SEGMENT]->(s:AnalysisSegment)-[:FROM]->(f:Junction) MATCH (s)-[:TO]->(t:Junction) RETURN s.stable_id AS segment, f.id AS from_node, t.id AS to_node ORDER BY segment SKIP $skip LIMIT $limit",
+  "params": [
+   "run",
+   "action",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "candidate_metrics": {
+  "title": "All metrics of one candidate",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate, run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric) RETURN m.key AS metric, m.available AS available, m.reason AS reason, m.recovered_count AS recovered, m.joint_extra AS joint_extra, m.overlap_count AS overlap, m.remaining_loss_count AS remaining, m.combined_only AS combined_only, m.membership_status AS membership ORDER BY metric",
+  "params": [
+   "run",
+   "candidate"
+  ],
+  "note": ""
+ },
+ "compare_runs": {
+  "title": "Compare two saved analyses of the same dataset",
+  "cypher": "MATCH (r1:AnalysisRun {id:$a})-[:EVALUATED]->(c1:AnalysisCandidate)-[:HAS_METRIC]->(m1:AnalysisMetric {key:$metric}) MATCH (r2:AnalysisRun {id:$b})-[:EVALUATED]->(c2:AnalysisCandidate)-[:HAS_METRIC]->(m2:AnalysisMetric {key:$metric}) WHERE r1.status = 'verified' AND r2.status = 'verified' AND r1.dataset_version = r2.dataset_version AND r1.territory_id = r2.territory_id AND c1.signature = c2.signature AND c1.kind = c2.kind AND m1.available = true AND m2.available = true RETURN c1.label AS label, c1.kind AS kind, m1.recovered_count AS a_recovered, m2.recovered_count AS b_recovered, m1.combined_only AS a_combined_only, m2.combined_only AS b_combined_only ORDER BY kind, label SKIP $skip LIMIT $limit",
+  "params": [
+   "a",
+   "b",
+   "metric",
+   "skip",
+   "limit"
+  ],
+  "note": "Candidates are matched by the effective blocked footprint of their actions, not by labels or IDs. Scenario fingerprints may differ."
+ },
+ "compare_candidates": {
+  "title": "Match candidates of two saved analyses by blocked footprint",
+  "cypher": "MATCH (r1:AnalysisRun {id:$a})-[:EVALUATED]->(c1:AnalysisCandidate)-[:HAS_METRIC]->(m1:AnalysisMetric {key:$metric}) MATCH (r2:AnalysisRun {id:$b})-[:EVALUATED]->(c2:AnalysisCandidate)-[:HAS_METRIC]->(m2:AnalysisMetric {key:$metric}) WHERE r1.status = 'verified' AND r2.status = 'verified' AND r1.dataset_version = r2.dataset_version AND r1.territory_id = r2.territory_id AND r1.algorithm_version = r2.algorithm_version AND r1.schema_version = r2.schema_version AND c1.signature = c2.signature AND c1.kind = c2.kind RETURN c1.id AS a_candidate, c2.id AS b_candidate, c1.label AS a_label, c2.label AS b_label, c1.kind AS kind, m1.available AS a_available, m2.available AS b_available, m1.recovered_count AS a_recovered, m2.recovered_count AS b_recovered, m1.joint_extra AS a_joint_extra, m2.joint_extra AS b_joint_extra, m1.combined_only AS a_combined_only, m2.combined_only AS b_combined_only, m1.both_increment AS a_both, m2.both_increment AS b_both, m1.membership_status AS a_membership, m2.membership_status AS b_membership ORDER BY kind, a_label, a_candidate SKIP $skip LIMIT $limit",
+  "params": [
+   "a",
+   "b",
+   "metric",
+   "skip",
+   "limit"
+  ],
+  "note": "Candidates are matched by the effective blocked footprint of their actions (never by label or ID). Same territory, dataset version, algorithm and schema are required. Unavailable measures are returned as unavailable, not as zero."
+ },
+ "runs": {
+  "title": "Saved analyses",
+  "cypher": "MATCH (r:AnalysisRun) RETURN r.id AS id, r.status AS status, r.territory_id AS territory, r.dataset_version AS dataset_version, r.scenario_fingerprint AS scenario_fingerprint, r.metric AS metric, r.tested AS tested, r.eligible AS eligible, r.created_at AS created_at, r.seq AS seq ORDER BY seq, id",
+  "params": [],
+  "note": "Analysis history, not live scenario state."
+ },
+ "count_recovers": {
+  "title": "Distinct RECOVERS members",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate, run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:$metric})-[:RECOVERS]->(t) RETURN count(DISTINCT t) AS distinct_members, count(t) AS relationships",
+  "params": [
+   "run",
+   "candidate",
+   "metric"
+  ],
+  "note": "Native DISTINCT count compared with the engine count."
+ },
+ "members_recovers_assets": {
+  "title": "RECOVERS sites with access junctions and provenance",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate, run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:$metric})-[:RECOVERS]->(a:Asset)-[:ACCESSES]->(j:Junction) OPTIONAL MATCH (a)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT a.id AS site, a.name AS name, j.id AS access_node, s.title AS source ORDER BY site, access_node SKIP $skip LIMIT $limit",
+  "params": [
+   "run",
+   "candidate",
+   "metric",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "members_recovers_nodes": {
+  "title": "RECOVERS road nodes",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate, run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:'nodes'})-[:RECOVERS]->(j:Junction) RETURN DISTINCT j.id AS node ORDER BY node SKIP $skip LIMIT $limit",
+  "params": [
+   "run",
+   "candidate",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "members_recovers_zones": {
+  "title": "RECOVERS census zones",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate, run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:'zones'})-[:RECOVERS]->(z:CensusBlock) OPTIONAL MATCH (z)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT z.id AS zone, z.population AS population_context, s.title AS source ORDER BY zone SKIP $skip LIMIT $limit",
+  "params": [
+   "run",
+   "candidate",
+   "skip",
+   "limit"
+  ],
+  "note": "Whole-zone population is context, not people rescued."
+ },
+ "count_overlaps": {
+  "title": "Distinct OVERLAPS members",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate, run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:$metric})-[:OVERLAPS]->(t) RETURN count(DISTINCT t) AS distinct_members, count(t) AS relationships",
+  "params": [
+   "run",
+   "candidate",
+   "metric"
+  ],
+  "note": "Native DISTINCT count compared with the engine count."
+ },
+ "members_overlaps_assets": {
+  "title": "OVERLAPS sites with access junctions and provenance",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate, run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:$metric})-[:OVERLAPS]->(a:Asset)-[:ACCESSES]->(j:Junction) OPTIONAL MATCH (a)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT a.id AS site, a.name AS name, j.id AS access_node, s.title AS source ORDER BY site, access_node SKIP $skip LIMIT $limit",
+  "params": [
+   "run",
+   "candidate",
+   "metric",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "members_overlaps_nodes": {
+  "title": "OVERLAPS road nodes",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate, run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:'nodes'})-[:OVERLAPS]->(j:Junction) RETURN DISTINCT j.id AS node ORDER BY node SKIP $skip LIMIT $limit",
+  "params": [
+   "run",
+   "candidate",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "members_overlaps_zones": {
+  "title": "OVERLAPS census zones",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate, run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:'zones'})-[:OVERLAPS]->(z:CensusBlock) OPTIONAL MATCH (z)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT z.id AS zone, z.population AS population_context, s.title AS source ORDER BY zone SKIP $skip LIMIT $limit",
+  "params": [
+   "run",
+   "candidate",
+   "skip",
+   "limit"
+  ],
+  "note": "Whole-zone population is context, not people rescued."
+ },
+ "count_loses": {
+  "title": "Distinct LOSES members",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate, run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:$metric})-[:LOSES]->(t) RETURN count(DISTINCT t) AS distinct_members, count(t) AS relationships",
+  "params": [
+   "run",
+   "candidate",
+   "metric"
+  ],
+  "note": "Native DISTINCT count compared with the engine count."
+ },
+ "members_loses_assets": {
+  "title": "LOSES sites with access junctions and provenance",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate, run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:$metric})-[:LOSES]->(a:Asset)-[:ACCESSES]->(j:Junction) OPTIONAL MATCH (a)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT a.id AS site, a.name AS name, j.id AS access_node, s.title AS source ORDER BY site, access_node SKIP $skip LIMIT $limit",
+  "params": [
+   "run",
+   "candidate",
+   "metric",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "members_loses_nodes": {
+  "title": "LOSES road nodes",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate, run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:'nodes'})-[:LOSES]->(j:Junction) RETURN DISTINCT j.id AS node ORDER BY node SKIP $skip LIMIT $limit",
+  "params": [
+   "run",
+   "candidate",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "members_loses_zones": {
+  "title": "LOSES census zones",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate, run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:'zones'})-[:LOSES]->(z:CensusBlock) OPTIONAL MATCH (z)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT z.id AS zone, z.population AS population_context, s.title AS source ORDER BY zone SKIP $skip LIMIT $limit",
+  "params": [
+   "run",
+   "candidate",
+   "skip",
+   "limit"
+  ],
+  "note": "Whole-zone population is context, not people rescued."
+ },
+ "cmp_recovers_common_count": {
+  "title": "Distinct RECOVERS members in both analyses",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma})-[:RECOVERS]->(t)<-[:RECOVERS]-(mb:AnalysisMetric {id:$mb}) RETURN count(DISTINCT t) AS n",
+  "params": [
+   "ma",
+   "mb"
+  ],
+  "note": "Native set operation over the two saved memberships."
+ },
+ "cmp_recovers_common_assets": {
+  "title": "RECOVERS sites in both analyses",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma})-[:RECOVERS]->(t:Asset)<-[:RECOVERS]-(mb:AnalysisMetric {id:$mb}) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.name AS name, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_recovers_common_nodes": {
+  "title": "RECOVERS road nodes in both analyses",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma})-[:RECOVERS]->(t:Junction)<-[:RECOVERS]-(mb:AnalysisMetric {id:$mb}) RETURN DISTINCT t.id AS id ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_recovers_common_zones": {
+  "title": "RECOVERS census zones in both analyses",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma})-[:RECOVERS]->(t:CensusBlock)<-[:RECOVERS]-(mb:AnalysisMetric {id:$mb}) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.population AS population_context, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": "Whole-zone population is context, not people rescued."
+ },
+ "cmp_recovers_only_a_count": {
+  "title": "Distinct RECOVERS members only in analysis A",
+  "cypher": "MATCH (mb:AnalysisMetric {id:$mb}) MATCH (ma:AnalysisMetric {id:$ma})-[:RECOVERS]->(t) WHERE NOT (mb)-[:RECOVERS]->(t) RETURN count(DISTINCT t) AS n",
+  "params": [
+   "ma",
+   "mb"
+  ],
+  "note": "Native set operation over the two saved memberships."
+ },
+ "cmp_recovers_only_a_assets": {
+  "title": "RECOVERS sites only in analysis A",
+  "cypher": "MATCH (mb:AnalysisMetric {id:$mb}) MATCH (ma:AnalysisMetric {id:$ma})-[:RECOVERS]->(t:Asset) WHERE NOT (mb)-[:RECOVERS]->(t) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.name AS name, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_recovers_only_a_nodes": {
+  "title": "RECOVERS road nodes only in analysis A",
+  "cypher": "MATCH (mb:AnalysisMetric {id:$mb}) MATCH (ma:AnalysisMetric {id:$ma})-[:RECOVERS]->(t:Junction) WHERE NOT (mb)-[:RECOVERS]->(t) RETURN DISTINCT t.id AS id ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_recovers_only_a_zones": {
+  "title": "RECOVERS census zones only in analysis A",
+  "cypher": "MATCH (mb:AnalysisMetric {id:$mb}) MATCH (ma:AnalysisMetric {id:$ma})-[:RECOVERS]->(t:CensusBlock) WHERE NOT (mb)-[:RECOVERS]->(t) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.population AS population_context, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": "Whole-zone population is context, not people rescued."
+ },
+ "cmp_recovers_only_b_count": {
+  "title": "Distinct RECOVERS members only in analysis B",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma}) MATCH (mb:AnalysisMetric {id:$mb})-[:RECOVERS]->(t) WHERE NOT (ma)-[:RECOVERS]->(t) RETURN count(DISTINCT t) AS n",
+  "params": [
+   "ma",
+   "mb"
+  ],
+  "note": "Native set operation over the two saved memberships."
+ },
+ "cmp_recovers_only_b_assets": {
+  "title": "RECOVERS sites only in analysis B",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma}) MATCH (mb:AnalysisMetric {id:$mb})-[:RECOVERS]->(t:Asset) WHERE NOT (ma)-[:RECOVERS]->(t) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.name AS name, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_recovers_only_b_nodes": {
+  "title": "RECOVERS road nodes only in analysis B",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma}) MATCH (mb:AnalysisMetric {id:$mb})-[:RECOVERS]->(t:Junction) WHERE NOT (ma)-[:RECOVERS]->(t) RETURN DISTINCT t.id AS id ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_recovers_only_b_zones": {
+  "title": "RECOVERS census zones only in analysis B",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma}) MATCH (mb:AnalysisMetric {id:$mb})-[:RECOVERS]->(t:CensusBlock) WHERE NOT (ma)-[:RECOVERS]->(t) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.population AS population_context, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": "Whole-zone population is context, not people rescued."
+ },
+ "cmp_joint_only_common_count": {
+  "title": "Distinct JOINT_ONLY members in both analyses",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma})-[:JOINT_ONLY]->(t)<-[:JOINT_ONLY]-(mb:AnalysisMetric {id:$mb}) RETURN count(DISTINCT t) AS n",
+  "params": [
+   "ma",
+   "mb"
+  ],
+  "note": "Native set operation over the two saved memberships."
+ },
+ "cmp_joint_only_common_assets": {
+  "title": "JOINT_ONLY sites in both analyses",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma})-[:JOINT_ONLY]->(t:Asset)<-[:JOINT_ONLY]-(mb:AnalysisMetric {id:$mb}) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.name AS name, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_joint_only_common_nodes": {
+  "title": "JOINT_ONLY road nodes in both analyses",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma})-[:JOINT_ONLY]->(t:Junction)<-[:JOINT_ONLY]-(mb:AnalysisMetric {id:$mb}) RETURN DISTINCT t.id AS id ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_joint_only_common_zones": {
+  "title": "JOINT_ONLY census zones in both analyses",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma})-[:JOINT_ONLY]->(t:CensusBlock)<-[:JOINT_ONLY]-(mb:AnalysisMetric {id:$mb}) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.population AS population_context, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": "Whole-zone population is context, not people rescued."
+ },
+ "cmp_joint_only_only_a_count": {
+  "title": "Distinct JOINT_ONLY members only in analysis A",
+  "cypher": "MATCH (mb:AnalysisMetric {id:$mb}) MATCH (ma:AnalysisMetric {id:$ma})-[:JOINT_ONLY]->(t) WHERE NOT (mb)-[:JOINT_ONLY]->(t) RETURN count(DISTINCT t) AS n",
+  "params": [
+   "ma",
+   "mb"
+  ],
+  "note": "Native set operation over the two saved memberships."
+ },
+ "cmp_joint_only_only_a_assets": {
+  "title": "JOINT_ONLY sites only in analysis A",
+  "cypher": "MATCH (mb:AnalysisMetric {id:$mb}) MATCH (ma:AnalysisMetric {id:$ma})-[:JOINT_ONLY]->(t:Asset) WHERE NOT (mb)-[:JOINT_ONLY]->(t) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.name AS name, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_joint_only_only_a_nodes": {
+  "title": "JOINT_ONLY road nodes only in analysis A",
+  "cypher": "MATCH (mb:AnalysisMetric {id:$mb}) MATCH (ma:AnalysisMetric {id:$ma})-[:JOINT_ONLY]->(t:Junction) WHERE NOT (mb)-[:JOINT_ONLY]->(t) RETURN DISTINCT t.id AS id ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_joint_only_only_a_zones": {
+  "title": "JOINT_ONLY census zones only in analysis A",
+  "cypher": "MATCH (mb:AnalysisMetric {id:$mb}) MATCH (ma:AnalysisMetric {id:$ma})-[:JOINT_ONLY]->(t:CensusBlock) WHERE NOT (mb)-[:JOINT_ONLY]->(t) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.population AS population_context, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": "Whole-zone population is context, not people rescued."
+ },
+ "cmp_joint_only_only_b_count": {
+  "title": "Distinct JOINT_ONLY members only in analysis B",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma}) MATCH (mb:AnalysisMetric {id:$mb})-[:JOINT_ONLY]->(t) WHERE NOT (ma)-[:JOINT_ONLY]->(t) RETURN count(DISTINCT t) AS n",
+  "params": [
+   "ma",
+   "mb"
+  ],
+  "note": "Native set operation over the two saved memberships."
+ },
+ "cmp_joint_only_only_b_assets": {
+  "title": "JOINT_ONLY sites only in analysis B",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma}) MATCH (mb:AnalysisMetric {id:$mb})-[:JOINT_ONLY]->(t:Asset) WHERE NOT (ma)-[:JOINT_ONLY]->(t) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.name AS name, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_joint_only_only_b_nodes": {
+  "title": "JOINT_ONLY road nodes only in analysis B",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma}) MATCH (mb:AnalysisMetric {id:$mb})-[:JOINT_ONLY]->(t:Junction) WHERE NOT (ma)-[:JOINT_ONLY]->(t) RETURN DISTINCT t.id AS id ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_joint_only_only_b_zones": {
+  "title": "JOINT_ONLY census zones only in analysis B",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma}) MATCH (mb:AnalysisMetric {id:$mb})-[:JOINT_ONLY]->(t:CensusBlock) WHERE NOT (ma)-[:JOINT_ONLY]->(t) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.population AS population_context, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": "Whole-zone population is context, not people rescued."
+ },
+ "cmp_overlaps_common_count": {
+  "title": "Distinct OVERLAPS members in both analyses",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma})-[:OVERLAPS]->(t)<-[:OVERLAPS]-(mb:AnalysisMetric {id:$mb}) RETURN count(DISTINCT t) AS n",
+  "params": [
+   "ma",
+   "mb"
+  ],
+  "note": "Native set operation over the two saved memberships."
+ },
+ "cmp_overlaps_common_assets": {
+  "title": "OVERLAPS sites in both analyses",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma})-[:OVERLAPS]->(t:Asset)<-[:OVERLAPS]-(mb:AnalysisMetric {id:$mb}) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.name AS name, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_overlaps_common_nodes": {
+  "title": "OVERLAPS road nodes in both analyses",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma})-[:OVERLAPS]->(t:Junction)<-[:OVERLAPS]-(mb:AnalysisMetric {id:$mb}) RETURN DISTINCT t.id AS id ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_overlaps_common_zones": {
+  "title": "OVERLAPS census zones in both analyses",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma})-[:OVERLAPS]->(t:CensusBlock)<-[:OVERLAPS]-(mb:AnalysisMetric {id:$mb}) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.population AS population_context, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": "Whole-zone population is context, not people rescued."
+ },
+ "cmp_overlaps_only_a_count": {
+  "title": "Distinct OVERLAPS members only in analysis A",
+  "cypher": "MATCH (mb:AnalysisMetric {id:$mb}) MATCH (ma:AnalysisMetric {id:$ma})-[:OVERLAPS]->(t) WHERE NOT (mb)-[:OVERLAPS]->(t) RETURN count(DISTINCT t) AS n",
+  "params": [
+   "ma",
+   "mb"
+  ],
+  "note": "Native set operation over the two saved memberships."
+ },
+ "cmp_overlaps_only_a_assets": {
+  "title": "OVERLAPS sites only in analysis A",
+  "cypher": "MATCH (mb:AnalysisMetric {id:$mb}) MATCH (ma:AnalysisMetric {id:$ma})-[:OVERLAPS]->(t:Asset) WHERE NOT (mb)-[:OVERLAPS]->(t) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.name AS name, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_overlaps_only_a_nodes": {
+  "title": "OVERLAPS road nodes only in analysis A",
+  "cypher": "MATCH (mb:AnalysisMetric {id:$mb}) MATCH (ma:AnalysisMetric {id:$ma})-[:OVERLAPS]->(t:Junction) WHERE NOT (mb)-[:OVERLAPS]->(t) RETURN DISTINCT t.id AS id ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_overlaps_only_a_zones": {
+  "title": "OVERLAPS census zones only in analysis A",
+  "cypher": "MATCH (mb:AnalysisMetric {id:$mb}) MATCH (ma:AnalysisMetric {id:$ma})-[:OVERLAPS]->(t:CensusBlock) WHERE NOT (mb)-[:OVERLAPS]->(t) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.population AS population_context, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": "Whole-zone population is context, not people rescued."
+ },
+ "cmp_overlaps_only_b_count": {
+  "title": "Distinct OVERLAPS members only in analysis B",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma}) MATCH (mb:AnalysisMetric {id:$mb})-[:OVERLAPS]->(t) WHERE NOT (ma)-[:OVERLAPS]->(t) RETURN count(DISTINCT t) AS n",
+  "params": [
+   "ma",
+   "mb"
+  ],
+  "note": "Native set operation over the two saved memberships."
+ },
+ "cmp_overlaps_only_b_assets": {
+  "title": "OVERLAPS sites only in analysis B",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma}) MATCH (mb:AnalysisMetric {id:$mb})-[:OVERLAPS]->(t:Asset) WHERE NOT (ma)-[:OVERLAPS]->(t) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.name AS name, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_overlaps_only_b_nodes": {
+  "title": "OVERLAPS road nodes only in analysis B",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma}) MATCH (mb:AnalysisMetric {id:$mb})-[:OVERLAPS]->(t:Junction) WHERE NOT (ma)-[:OVERLAPS]->(t) RETURN DISTINCT t.id AS id ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_overlaps_only_b_zones": {
+  "title": "OVERLAPS census zones only in analysis B",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma}) MATCH (mb:AnalysisMetric {id:$mb})-[:OVERLAPS]->(t:CensusBlock) WHERE NOT (ma)-[:OVERLAPS]->(t) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.population AS population_context, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": "Whole-zone population is context, not people rescued."
+ },
+ "cmp_loses_common_count": {
+  "title": "Distinct LOSES members in both analyses",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma})-[:LOSES]->(t)<-[:LOSES]-(mb:AnalysisMetric {id:$mb}) RETURN count(DISTINCT t) AS n",
+  "params": [
+   "ma",
+   "mb"
+  ],
+  "note": "Native set operation over the two saved memberships."
+ },
+ "cmp_loses_common_assets": {
+  "title": "LOSES sites in both analyses",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma})-[:LOSES]->(t:Asset)<-[:LOSES]-(mb:AnalysisMetric {id:$mb}) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.name AS name, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_loses_common_nodes": {
+  "title": "LOSES road nodes in both analyses",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma})-[:LOSES]->(t:Junction)<-[:LOSES]-(mb:AnalysisMetric {id:$mb}) RETURN DISTINCT t.id AS id ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_loses_common_zones": {
+  "title": "LOSES census zones in both analyses",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma})-[:LOSES]->(t:CensusBlock)<-[:LOSES]-(mb:AnalysisMetric {id:$mb}) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.population AS population_context, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": "Whole-zone population is context, not people rescued."
+ },
+ "cmp_loses_only_a_count": {
+  "title": "Distinct LOSES members only in analysis A",
+  "cypher": "MATCH (mb:AnalysisMetric {id:$mb}) MATCH (ma:AnalysisMetric {id:$ma})-[:LOSES]->(t) WHERE NOT (mb)-[:LOSES]->(t) RETURN count(DISTINCT t) AS n",
+  "params": [
+   "ma",
+   "mb"
+  ],
+  "note": "Native set operation over the two saved memberships."
+ },
+ "cmp_loses_only_a_assets": {
+  "title": "LOSES sites only in analysis A",
+  "cypher": "MATCH (mb:AnalysisMetric {id:$mb}) MATCH (ma:AnalysisMetric {id:$ma})-[:LOSES]->(t:Asset) WHERE NOT (mb)-[:LOSES]->(t) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.name AS name, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_loses_only_a_nodes": {
+  "title": "LOSES road nodes only in analysis A",
+  "cypher": "MATCH (mb:AnalysisMetric {id:$mb}) MATCH (ma:AnalysisMetric {id:$ma})-[:LOSES]->(t:Junction) WHERE NOT (mb)-[:LOSES]->(t) RETURN DISTINCT t.id AS id ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_loses_only_a_zones": {
+  "title": "LOSES census zones only in analysis A",
+  "cypher": "MATCH (mb:AnalysisMetric {id:$mb}) MATCH (ma:AnalysisMetric {id:$ma})-[:LOSES]->(t:CensusBlock) WHERE NOT (mb)-[:LOSES]->(t) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.population AS population_context, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": "Whole-zone population is context, not people rescued."
+ },
+ "cmp_loses_only_b_count": {
+  "title": "Distinct LOSES members only in analysis B",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma}) MATCH (mb:AnalysisMetric {id:$mb})-[:LOSES]->(t) WHERE NOT (ma)-[:LOSES]->(t) RETURN count(DISTINCT t) AS n",
+  "params": [
+   "ma",
+   "mb"
+  ],
+  "note": "Native set operation over the two saved memberships."
+ },
+ "cmp_loses_only_b_assets": {
+  "title": "LOSES sites only in analysis B",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma}) MATCH (mb:AnalysisMetric {id:$mb})-[:LOSES]->(t:Asset) WHERE NOT (ma)-[:LOSES]->(t) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.name AS name, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_loses_only_b_nodes": {
+  "title": "LOSES road nodes only in analysis B",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma}) MATCH (mb:AnalysisMetric {id:$mb})-[:LOSES]->(t:Junction) WHERE NOT (ma)-[:LOSES]->(t) RETURN DISTINCT t.id AS id ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": ""
+ },
+ "cmp_loses_only_b_zones": {
+  "title": "LOSES census zones only in analysis B",
+  "cypher": "MATCH (ma:AnalysisMetric {id:$ma}) MATCH (mb:AnalysisMetric {id:$mb})-[:LOSES]->(t:CensusBlock) WHERE NOT (ma)-[:LOSES]->(t) OPTIONAL MATCH (t)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT t.id AS id, t.population AS population_context, s.title AS source ORDER BY id SKIP $skip LIMIT $limit",
+  "params": [
+   "ma",
+   "mb",
+   "skip",
+   "limit"
+  ],
+  "note": "Whole-zone population is context, not people rescued."
+ },
+ "access_page_joint_only": {
+  "title": "Access links and sources for displayed members",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate,run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:$metric})-[:JOINT_ONLY]->(a:Asset)-[:ACCESSES]->(j:Junction) WHERE a.id IN $members OPTIONAL MATCH (a)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT a.id AS site,j.id AS access_node,s.title AS source ORDER BY site,access_node",
+  "params": [
+   "run",
+   "candidate",
+   "metric",
+   "members"
+  ],
+  "note": "Exact members of the displayed page, including multiple access links."
+ },
+ "access_page_recovers": {
+  "title": "Access links and sources for displayed members",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate,run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:$metric})-[:RECOVERS]->(a:Asset)-[:ACCESSES]->(j:Junction) WHERE a.id IN $members OPTIONAL MATCH (a)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT a.id AS site,j.id AS access_node,s.title AS source ORDER BY site,access_node",
+  "params": [
+   "run",
+   "candidate",
+   "metric",
+   "members"
+  ],
+  "note": "Exact members of the displayed page, including multiple access links."
+ },
+ "access_page_loses": {
+  "title": "Access links and sources for displayed members",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate,run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:$metric})-[:LOSES]->(a:Asset)-[:ACCESSES]->(j:Junction) WHERE a.id IN $members OPTIONAL MATCH (a)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT a.id AS site,j.id AS access_node,s.title AS source ORDER BY site,access_node",
+  "params": [
+   "run",
+   "candidate",
+   "metric",
+   "members"
+  ],
+  "note": "Exact members of the displayed page, including multiple access links."
+ },
+ "access_page_overlaps": {
+  "title": "Access links and sources for displayed members",
+  "cypher": "MATCH (c:AnalysisCandidate {id:$candidate,run_id:$run})-[:HAS_METRIC]->(m:AnalysisMetric {key:$metric})-[:OVERLAPS]->(a:Asset)-[:ACCESSES]->(j:Junction) WHERE a.id IN $members OPTIONAL MATCH (a)-[:FROM_SOURCE]->(s:Source) RETURN DISTINCT a.id AS site,j.id AS access_node,s.title AS source ORDER BY site,access_node",
+  "params": [
+   "run",
+   "candidate",
+   "metric",
+   "members"
+  ],
+  "note": "Exact members of the displayed page, including multiple access links."
+ }
+}

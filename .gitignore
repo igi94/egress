@@ -1,0 +1,22 @@
+# Secrets: never publish
+env
+.env
+.env.*
+OpenaiAPI
+*.key
+
+# Working and system files
+.DS_Store
+__pycache__/
+node_modules/
+*.pyc
+
+# Raw downloads not needed in the repo
+map1.osm
+overpass.*
+
+# Local pipeline inputs and outputs (large; reproducible via src/pipeline)
+/data/
+.venv/
+*.osm
+*.pbf

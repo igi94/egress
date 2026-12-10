@@ -1,0 +1,138 @@
+{
+ "file": "monterosso-combined-disruption.rl",
+ "bytes": 27926528,
+ "sha256": "b211fd6f7a42dd68089abe222f9e86fa8c5ea7f62a396e69238b6a397fbc1c67",
+ "relate_db": "1.5.0",
+ "python": "3.13.18",
+ "machine": "x86_64",
+ "reps": 5,
+ "open_read_only_ms": {
+  "median": 166.93,
+  "max": 199.0
+ },
+ "queries": 142,
+ "all_queries_median_ms": 0.12,
+ "all_queries_max_ms": 5.1,
+ "per_query": {
+  "action_segments": {
+   "median_ms": 0.84,
+   "max_ms": 0.97,
+   "calls": 2
+  },
+  "candidate_metrics": {
+   "median_ms": 0.11,
+   "max_ms": 0.13,
+   "calls": 4
+  },
+  "count_loses": {
+   "median_ms": 0.11,
+   "max_ms": 0.13,
+   "calls": 7
+  },
+  "count_overlaps": {
+   "median_ms": 0.11,
+   "max_ms": 0.11,
+   "calls": 14
+  },
+  "count_recovers": {
+   "median_ms": 0.1,
+   "max_ms": 0.14,
+   "calls": 21
+  },
+  "joint_only_assets": {
+   "median_ms": 3.45,
+   "max_ms": 5.02,
+   "calls": 10
+  },
+  "joint_only_nodes": {
+   "median_ms": 0.18,
+   "max_ms": 0.26,
+   "calls": 2
+  },
+  "joint_only_total": {
+   "median_ms": 0.1,
+   "max_ms": 0.16,
+   "calls": 14
+  },
+  "joint_only_zones": {
+   "median_ms": 0.13,
+   "max_ms": 0.16,
+   "calls": 2
+  },
+  "members_loses_assets": {
+   "median_ms": 1.34,
+   "max_ms": 1.64,
+   "calls": 5
+  },
+  "members_loses_nodes": {
+   "median_ms": 0.51,
+   "max_ms": 0.51,
+   "calls": 1
+  },
+  "members_loses_zones": {
+   "median_ms": 0.24,
+   "max_ms": 0.24,
+   "calls": 1
+  },
+  "members_overlaps_assets": {
+   "median_ms": 3.03,
+   "max_ms": 5.1,
+   "calls": 10
+  },
+  "members_overlaps_nodes": {
+   "median_ms": 0.16,
+   "max_ms": 0.22,
+   "calls": 2
+  },
+  "members_overlaps_zones": {
+   "median_ms": 0.14,
+   "max_ms": 0.17,
+   "calls": 2
+  },
+  "members_recovers_assets": {
+   "median_ms": 0.68,
+   "max_ms": 1.31,
+   "calls": 15
+  },
+  "members_recovers_nodes": {
+   "median_ms": 0.37,
+   "max_ms": 0.55,
+   "calls": 3
+  },
+  "members_recovers_zones": {
+   "median_ms": 0.16,
+   "max_ms": 0.21,
+   "calls": 3
+  },
+  "rank_interaction_pairs": {
+   "median_ms": 0.13,
+   "max_ms": 0.17,
+   "calls": 8
+  },
+  "rank_restoration_pairs": {
+   "median_ms": 0.12,
+   "max_ms": 0.14,
+   "calls": 8
+  },
+  "remaining_blockers": {
+   "median_ms": 0.48,
+   "max_ms": 0.5,
+   "calls": 3
+  },
+  "remaining_blockers_total": {
+   "median_ms": 0.14,
+   "max_ms": 0.14,
+   "calls": 3
+  },
+  "runs": {
+   "median_ms": 0.09,
+   "max_ms": 0.09,
+   "calls": 1
+  },
+  "still_blocked_segments": {
+   "median_ms": 0.86,
+   "max_ms": 0.86,
+   "calls": 1
+  }
+ }
+}

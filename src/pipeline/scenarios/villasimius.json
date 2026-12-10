@@ -1,0 +1,229 @@
+[
+  {
+    "id": "punta-molentis",
+    "title": "Punta Molentis fire",
+    "icon": "🔥",
+    "type": "historically-inspired",
+    "desc": "Based on the official CFVA burned-area perimeter of the 27 July 2025 Villasimius fire at Punta Molentis (91.7 ha), drawn as a custom curved shape with 11 control points: which road nodes and sites lose their way out.",
+    "origin": [
+      39.1425,
+      9.523
+    ],
+    "hazards": [
+      {
+        "kind": "fire",
+        "at": [
+          39.13962,
+          9.55322
+        ],
+        "curve": {
+          "anchors": [
+            {
+              "p": [
+                39.13365,
+                9.54927
+              ],
+              "h": [
+                31.6,
+                14.8
+              ]
+            },
+            {
+              "p": [
+                39.13538,
+                9.55144
+              ],
+              "h": [
+                175.5,
+                -28.2
+              ]
+            },
+            {
+              "p": [
+                39.13447,
+                9.55582
+              ],
+              "h": [
+                26.3,
+                -11.3
+              ]
+            },
+            {
+              "p": [
+                39.13757,
+                9.55796
+              ],
+              "h": [
+                34.3,
+                -40.8
+              ]
+            },
+            {
+              "p": [
+                39.13882,
+                9.56051
+              ],
+              "h": [
+                -20.9,
+                -41.8
+              ]
+            },
+            {
+              "p": [
+                39.14196,
+                9.55515
+              ],
+              "h": [
+                -79.4,
+                -86.2
+              ]
+            },
+            {
+              "p": [
+                39.14519,
+                9.55299
+              ],
+              "h": [
+                -54.7,
+                -76.6
+              ]
+            },
+            {
+              "p": [
+                39.14626,
+                9.55121
+              ],
+              "h": [
+                -171.4,
+                55.5
+              ]
+            },
+            {
+              "p": [
+                39.14376,
+                9.54732
+              ],
+              "h": [
+                -12.2,
+                21.6
+              ]
+            },
+            {
+              "p": [
+                39.14041,
+                9.54697
+              ],
+              "h": [
+                23.2,
+                175.6
+              ]
+            },
+            {
+              "p": [
+                39.13644,
+                9.54856
+              ],
+              "h": [
+                6.6,
+                24.9
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "sourceIds": [
+      "cfva-perimetri-2025",
+      "rainews-punta-molentis"
+    ],
+    "assumptions": [
+      "The hazard is the official final burned perimeter (CFVA incident 2025/CA/0925, 91.7 ha) approximated by a smooth closed Bézier curve with 11 anchor points; the area that differs from the official perimeter is about 5.0 ha (5.5 %: 2.7 ha missed, 2.3 ha extra), reported in the dataset metrics.",
+      "Junctions inside the shape are blocked and any directed road segment touching it is closed.",
+      "The perimeter is the final burned area: it gives no fire progression or timing, so the whole area is closed at once.",
+      "The perimeter was matched to Punta Molentis by date, municipality and position; the record's own toponym is RIU TROTTU.",
+      "Road network only: the evacuation by sea reported in the news is not modelled.",
+      "Start point is the town centre."
+    ],
+    "referenceDate": "2025-07-27 (date from project documentation; the cited article is dated 2025-07-28)"
+  },
+  {
+    "id": "coastal-closure",
+    "title": "Coastal road closed",
+    "icon": "🚧",
+    "type": "hypothetical",
+    "desc": "SP17 west of the town is closed: which coastal sites lose access and how routes shift north.",
+    "origin": [
+      39.1425,
+      9.523
+    ],
+    "hazards": [
+      {
+        "kind": "roadname",
+        "name": "Strada Provinciale 17 di Villasimius",
+        "at": [
+          39.1335,
+          9.48
+        ],
+        "r": 1500
+      }
+    ],
+    "sourceIds": [],
+    "assumptions": [
+      "Hypothetical closure of mapped SP17 segments within 1.5 km of the chosen point; no event or cause is implied.",
+      "Start point is the town centre."
+    ],
+    "referenceDate": null
+  },
+  {
+    "id": "summer-emergency",
+    "title": "Summer emergency",
+    "icon": "🚧",
+    "type": "hypothetical",
+    "desc": "SP17 and SP19 are both closed: the remaining way out and the sites that lose access.",
+    "origin": [
+      39.1425,
+      9.523
+    ],
+    "hazards": [
+      {
+        "kind": "roadname",
+        "name": "Strada Provinciale 17 di Villasimius",
+        "at": [
+          39.1335,
+          9.48
+        ],
+        "r": 1500
+      },
+      {
+        "kind": "roadname",
+        "name": "Strada Provinciale 19",
+        "at": [
+          39.19,
+          9.5238
+        ],
+        "r": 2500
+      }
+    ],
+    "sourceIds": [],
+    "assumptions": [
+      "Two hypothetical closures of mapped road segments. Summer tourist presence is not modelled: no tourist counts, congestion or evacuation times.",
+      "Start point is the town centre."
+    ],
+    "referenceDate": null
+  },
+  {
+    "id": "blank",
+    "title": "Blank map",
+    "icon": "＋",
+    "type": "blank",
+    "desc": "Choose your position and add your own obstacles.",
+    "origin": null,
+    "hazards": [],
+    "sourceIds": [],
+    "assumptions": [],
+    "referenceDate": null,
+    "aliases": [
+      "baseline"
+    ]
+  }
+]

@@ -1,0 +1,254 @@
+[
+  {
+    "territory": "paradise",
+    "scenario": "camp-fire",
+    "delta_statements": 260,
+    "parity_queries_equal": 26,
+    "wasm_run_reproducible": true,
+    "native_runs_identical": true,
+    "original_db_unchanged": true,
+    "isolated_junctions": 1108,
+    "isolated_assets": 241,
+    "independent_check": {
+      "junctions_independent": 1108,
+      "junctions_app": 1108,
+      "junction_sets_equal": true,
+      "assets_independent": 241,
+      "assets_app": 241,
+      "asset_sets_equal": true
+    },
+    "ok": true,
+    "seconds": 41.7
+  },
+  {
+    "territory": "paradise",
+    "scenario": "arterial-closure",
+    "delta_statements": 107,
+    "parity_queries_equal": 26,
+    "wasm_run_reproducible": true,
+    "native_runs_identical": true,
+    "original_db_unchanged": true,
+    "isolated_junctions": 2212,
+    "isolated_assets": 318,
+    "independent_check": {
+      "junctions_independent": 2212,
+      "junctions_app": 2212,
+      "junction_sets_equal": true,
+      "assets_independent": 318,
+      "assets_app": 318,
+      "asset_sets_equal": true
+    },
+    "ok": true,
+    "seconds": 27.9
+  },
+  {
+    "territory": "paradise",
+    "scenario": "urban-cordon",
+    "delta_statements": 46,
+    "parity_queries_equal": 26,
+    "wasm_run_reproducible": true,
+    "native_runs_identical": true,
+    "original_db_unchanged": true,
+    "isolated_junctions": 1401,
+    "isolated_assets": 131,
+    "independent_check": {
+      "junctions_independent": 1401,
+      "junctions_app": 1401,
+      "junction_sets_equal": true,
+      "assets_independent": 131,
+      "assets_app": 131,
+      "asset_sets_equal": true
+    },
+    "ok": true,
+    "seconds": 24.9
+  },
+  {
+    "territory": "paradise",
+    "scenario": "blank",
+    "delta_statements": 13,
+    "parity_queries_equal": 26,
+    "wasm_run_reproducible": true,
+    "native_runs_identical": true,
+    "original_db_unchanged": true,
+    "isolated_junctions": 0,
+    "isolated_assets": 0,
+    "independent_check": {
+      "junctions_independent": 0,
+      "junctions_app": 0,
+      "junction_sets_equal": true,
+      "assets_independent": 0,
+      "assets_app": 0,
+      "asset_sets_equal": true
+    },
+    "ok": true,
+    "seconds": 12.8
+  },
+  {
+    "territory": "villasimius",
+    "scenario": "punta-molentis",
+    "delta_statements": 84,
+    "parity_queries_equal": 26,
+    "wasm_run_reproducible": true,
+    "native_runs_identical": true,
+    "original_db_unchanged": true,
+    "isolated_junctions": 30,
+    "isolated_assets": 0,
+    "independent_check": {
+      "junctions_independent": 30,
+      "junctions_app": 30,
+      "junction_sets_equal": true,
+      "assets_independent": 0,
+      "assets_app": 0,
+      "asset_sets_equal": true
+    },
+    "ok": true,
+    "seconds": 9.6
+  },
+  {
+    "territory": "villasimius",
+    "scenario": "coastal-closure",
+    "delta_statements": 46,
+    "parity_queries_equal": 26,
+    "wasm_run_reproducible": true,
+    "native_runs_identical": true,
+    "original_db_unchanged": true,
+    "isolated_junctions": 895,
+    "isolated_assets": 468,
+    "independent_check": {
+      "junctions_independent": 895,
+      "junctions_app": 895,
+      "junction_sets_equal": true,
+      "assets_independent": 468,
+      "assets_app": 468,
+      "asset_sets_equal": true
+    },
+    "ok": true,
+    "seconds": 9.0
+  },
+  {
+    "territory": "villasimius",
+    "scenario": "summer-emergency",
+    "delta_statements": 113,
+    "parity_queries_equal": 26,
+    "wasm_run_reproducible": true,
+    "native_runs_identical": true,
+    "original_db_unchanged": true,
+    "isolated_junctions": 964,
+    "isolated_assets": 469,
+    "independent_check": {
+      "junctions_independent": 964,
+      "junctions_app": 964,
+      "junction_sets_equal": true,
+      "assets_independent": 469,
+      "assets_app": 469,
+      "asset_sets_equal": true
+    },
+    "ok": true,
+    "seconds": 11.4
+  },
+  {
+    "territory": "villasimius",
+    "scenario": "blank",
+    "delta_statements": 13,
+    "parity_queries_equal": 26,
+    "wasm_run_reproducible": true,
+    "native_runs_identical": true,
+    "original_db_unchanged": true,
+    "isolated_junctions": 0,
+    "isolated_assets": 0,
+    "independent_check": {
+      "junctions_independent": 0,
+      "junctions_app": 0,
+      "junction_sets_equal": true,
+      "assets_independent": 0,
+      "assets_app": 0,
+      "asset_sets_equal": true
+    },
+    "ok": true,
+    "seconds": 4.9
+  },
+  {
+    "territory": "monterosso",
+    "scenario": "flood-2011",
+    "delta_statements": 96,
+    "parity_queries_equal": 26,
+    "wasm_run_reproducible": true,
+    "native_runs_identical": true,
+    "original_db_unchanged": true,
+    "isolated_junctions": 80,
+    "isolated_assets": 48,
+    "independent_check": {
+      "junctions_independent": 80,
+      "junctions_app": 80,
+      "junction_sets_equal": true,
+      "assets_independent": 48,
+      "assets_app": 48,
+      "asset_sets_equal": true
+    },
+    "ok": true,
+    "seconds": 16.8
+  },
+  {
+    "territory": "monterosso",
+    "scenario": "landslide",
+    "delta_statements": 77,
+    "parity_queries_equal": 26,
+    "wasm_run_reproducible": true,
+    "native_runs_identical": true,
+    "original_db_unchanged": true,
+    "isolated_junctions": 180,
+    "isolated_assets": 18,
+    "independent_check": {
+      "junctions_independent": 180,
+      "junctions_app": 180,
+      "junction_sets_equal": true,
+      "assets_independent": 18,
+      "assets_app": 18,
+      "asset_sets_equal": true
+    },
+    "ok": true,
+    "seconds": 16.6
+  },
+  {
+    "territory": "monterosso",
+    "scenario": "combined-disruption",
+    "delta_statements": 98,
+    "parity_queries_equal": 26,
+    "wasm_run_reproducible": true,
+    "native_runs_identical": true,
+    "original_db_unchanged": true,
+    "isolated_junctions": 475,
+    "isolated_assets": 258,
+    "independent_check": {
+      "junctions_independent": 475,
+      "junctions_app": 475,
+      "junction_sets_equal": true,
+      "assets_independent": 258,
+      "assets_app": 258,
+      "asset_sets_equal": true
+    },
+    "ok": true,
+    "seconds": 16.6
+  },
+  {
+    "territory": "monterosso",
+    "scenario": "blank",
+    "delta_statements": 13,
+    "parity_queries_equal": 26,
+    "wasm_run_reproducible": true,
+    "native_runs_identical": true,
+    "original_db_unchanged": true,
+    "isolated_junctions": 0,
+    "isolated_assets": 0,
+    "independent_check": {
+      "junctions_independent": 0,
+      "junctions_app": 0,
+      "junction_sets_equal": true,
+      "assets_independent": 0,
+      "assets_app": 0,
+      "asset_sets_equal": true
+    },
+    "ok": true,
+    "seconds": 7.6
+  }
+]

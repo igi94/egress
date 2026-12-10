@@ -1,0 +1,36 @@
+{
+  "machine": "MacBook (macOS, 8 cores), headless Playwright + real Safari 27.2 for OPFS probes; measured 2026-12-06",
+  "current_architecture_cold_start_ms": {
+    "note": "JSON fetch + in-memory Relate WASM build + JS arrays, until status=Ready, tiles blocked, single run each",
+    "chrome": {"villasimius": 2326, "monterosso": 3117, "paradise": 8385},
+    "webkit_playwright": {"villasimius": 2306, "monterosso": 3013, "paradise": 8232},
+    "chrome_process_tree_rss_mb": {"villasimius": 916, "monterosso": 975, "paradise": 1112}
+  },
+  "file_sizes_bytes": {
+    "json_total_raw": {"paradise": 4755959, "villasimius": 1916423, "monterosso": 2454574},
+    "json_total_gzip": {"paradise": 862145, "villasimius": 303739, "monterosso": 468501},
+    "rl_raw": {"paradise": 42147840, "villasimius": 14544896, "monterosso": 24969216},
+    "rl_gzip": {"paradise": 4136521, "villasimius": 1454705, "monterosso": 2731220},
+    "relate_wasm_raw": 7337548
+  },
+  "native_python_relate_db_1_5_0": {
+    "build_all_three_with_verification_seconds": 25,
+    "open_read_only_seconds": {"villasimius": 0.125, "monterosso": 0.150, "paradise": 0.169},
+    "peak_rss_mb_after_open_and_queries": {"villasimius": 79, "monterosso": 113, "paradise": 153}
+  },
+  "opfs_persistent_store_in_wasm_chrome": {
+    "note": "Journal of the same Cypher statements replayed into opfs://<name> inside a dedicated worker; this is NOT a .rl load",
+    "first_populate_ms": {"villasimius": 1721, "monterosso": 2393, "paradise": 4196},
+    "reopen_ms": {"villasimius": 903, "monterosso": 1362, "paradise": 2181},
+    "opfs_bytes": {"villasimius": 13198000, "monterosso": 22600000, "paradise": 38140000},
+    "wasm_linear_memory_mb": {"villasimius": 53, "monterosso": 72, "paradise": 119},
+    "read_only_open_refuses_writes": true
+  },
+  "opfs_webkit_playwright": "all opens fail: storage error: The operation failed for an unknown transient reason (e.g. out of memory)",
+  "opfs_real_safari_27_2": {
+    "villasimius_populate_ms": [2767, 4404], "villasimius_reopen_ms": [318, 4184], "monterosso_populate_ms": 5602,
+    "failures": "later runs hit 'storage locked: opfs://<name>' or never answered (60 s watchdog) after a previous worker was terminated or a tab kept the lock; Paradise never completed in Safari",
+    "app_boot_in_real_safari": "not measured (probe tab stalled)",
+    "ios": "not tested (no iOS device or simulator available)"
+  }
+}

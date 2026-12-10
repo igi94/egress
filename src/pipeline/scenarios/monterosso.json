@@ -1,0 +1,113 @@
+[
+ {
+  "id": "flood-2011",
+  "title": "Flood of 2011",
+  "icon": "🌊",
+  "type": "historically-inspired",
+  "desc": "Inspired by the 25 October 2011 flood: closures along the low-lying road between the old town and Fegina.",
+  "origin": [
+   44.1465,
+   9.654
+  ],
+  "hazards": [
+   {
+    "kind": "zone",
+    "at": [
+     44.1463,
+     9.6518
+    ],
+    "r": 350
+   }
+  ],
+  "sourceIds": [
+   "liguria-alluvione-2011"
+  ],
+  "assumptions": [
+   "The closed area is an illustrative 350 m circle on the low-lying centre; the regional safeguarding map was not acquired and is not the observed flood footprint.",
+   "Road network only: no flood depth, duration or rail service is modelled.",
+   "Start point is in the old town, inside the modeled 350 m area, so no road exit remains (rail stations outside the area are shown as unaffected, not reachable)."
+  ],
+  "referenceDate": "2011-10-25"
+ },
+ {
+  "id": "landslide",
+  "title": "Landslide disruption",
+  "icon": "⛰️",
+  "type": "hypothetical",
+  "desc": "A landslide closes SP38 on the slope above the village.",
+  "origin": [
+   44.1465,
+   9.654
+  ],
+  "hazards": [
+   {
+    "kind": "roadname",
+    "name": "SP38",
+    "at": [
+     44.1594,
+     9.666
+    ],
+    "r": 700
+   }
+  ],
+  "sourceIds": [
+   "ispra-idrogeo"
+  ],
+  "assumptions": [
+   "Hypothetical closure of mapped SP38 segments within 700 m of the chosen point. The ISPRA IFFI layer was not acquired and does not imply an event.",
+   "Start point is the old town."
+  ],
+  "referenceDate": null
+ },
+ {
+  "id": "combined-disruption",
+  "title": "Access disruption",
+  "icon": "🚧",
+  "type": "hypothetical",
+  "desc": "Via Fegina closed and the station area unavailable at once.",
+  "origin": [
+   44.1465,
+   9.654
+  ],
+  "hazards": [
+   {
+    "kind": "roadname",
+    "name": "Via Fegina",
+    "at": [
+     44.1453,
+     9.6485
+    ],
+    "r": 600
+   },
+   {
+    "kind": "zone",
+    "at": [
+     44.14589,
+     9.64899
+    ],
+    "r": 200
+   }
+  ],
+  "assumptions": [
+   "Two hypothetical disruptions. Mapped rail, port and other transport sites are evaluated only as theoretical alternatives (exposure, line continuity, road access); no train or ferry service is modelled.",
+   "Start point is the old town."
+  ],
+  "sourceIds": [],
+  "referenceDate": null
+ },
+ {
+  "id": "blank",
+  "title": "Blank map",
+  "icon": "＋",
+  "type": "blank",
+  "desc": "Choose your position and add your own obstacles.",
+  "origin": null,
+  "hazards": [],
+  "sourceIds": [],
+  "assumptions": [],
+  "referenceDate": null,
+  "aliases": [
+   "baseline"
+  ]
+ }
+]

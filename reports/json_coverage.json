@@ -1,0 +1,320 @@
+[
+  {
+    "territory": "paradise",
+    "files": {
+      "roads.json": {
+        "junctions_and_geometry_exact": true,
+        "edges_length_class_name_way_exact": true,
+        "travel_time_equals_length_over_speed": true,
+        "exits_exact": true,
+        "not_in_db": [
+          "raw speed km/h per edge (kept only as time)",
+          "source/bbox header"
+        ],
+        "db_rebuildable": true,
+        "bytes": 3589040,
+        "gzip_bytes": 637423,
+        "fetched_by_app": true
+      },
+      "assets.json": {
+        "assets_exact": true,
+        "access_links_exact": true,
+        "keys_not_in_db": [
+          "roles"
+        ],
+        "db_rebuildable": false,
+        "bytes": 391089,
+        "gzip_bytes": 32399,
+        "fetched_by_app": true
+      },
+      "population.json": {
+        "values_and_junction_links_exact": true,
+        "polygons_in_db": false,
+        "polygon_bytes_not_in_db": 517631,
+        "not_in_db": [
+          "polygons (drawn on the map)",
+          "geometryVintage"
+        ],
+        "db_rebuildable": false,
+        "bytes": 731871,
+        "gzip_bytes": 177622,
+        "fetched_by_app": true
+      },
+      "sources.json": {
+        "stored_fields_exact": true,
+        "not_in_db": [
+          "downloadUrl",
+          "extent",
+          "limitations",
+          "method",
+          "retrievedAt",
+          "sha256"
+        ],
+        "db_rebuildable": false,
+        "bytes": 5245,
+        "gzip_bytes": 2108,
+        "fetched_by_app": true
+      },
+      "context.json": {
+        "metrics_exact": true,
+        "data_gaps_exact": true,
+        "layers_in_db": [
+          "frap-camp-2018-final"
+        ],
+        "layer_geometry_in_db": false,
+        "layer_polygon_bytes_not_in_db": 30098,
+        "not_in_db": [
+          "layer polygons and attributes",
+          "schemaVersion header"
+        ],
+        "db_rebuildable": false,
+        "bytes": 32749,
+        "gzip_bytes": 9702,
+        "fetched_by_app": true
+      },
+      "manifest.json": {
+        "not_in_db": [
+          "bounds, centre, projection origin, file checksums, capabilities detail (only a subset on the Dataset node)"
+        ],
+        "db_rebuildable": false,
+        "bytes": 1837,
+        "gzip_bytes": 921,
+        "fetched_by_app": true
+      },
+      "scenarios.json": {
+        "not_in_db": [
+          "scenario definitions: hazards geometry, icons, assumptions, sourceIds, aliases (the base DB is the blank state; a scenario adds Hazard nodes at run time)"
+        ],
+        "db_rebuildable": false,
+        "bytes": 2440,
+        "gzip_bytes": 1041,
+        "fetched_by_app": true
+      },
+      "quality.json": {
+        "not_in_db": [
+          "entire build-quality report"
+        ],
+        "fetched_by_app": false,
+        "db_rebuildable": false,
+        "bytes": 1688,
+        "gzip_bytes": 929
+      }
+    },
+    "db_bytes": 42147840,
+    "db_gzip_bytes": 4136521,
+    "json_bytes_total": 4755959,
+    "json_gzip_total": 862145
+  },
+  {
+    "territory": "villasimius",
+    "files": {
+      "roads.json": {
+        "junctions_and_geometry_exact": true,
+        "edges_length_class_name_way_exact": true,
+        "travel_time_equals_length_over_speed": true,
+        "exits_exact": true,
+        "not_in_db": [
+          "raw speed km/h per edge (kept only as time)",
+          "source/bbox header"
+        ],
+        "db_rebuildable": true,
+        "bytes": 843176,
+        "gzip_bytes": 174987,
+        "fetched_by_app": true
+      },
+      "assets.json": {
+        "assets_exact": true,
+        "access_links_exact": true,
+        "keys_not_in_db": [
+          "roles"
+        ],
+        "db_rebuildable": false,
+        "bytes": 852938,
+        "gzip_bytes": 71015,
+        "fetched_by_app": true
+      },
+      "population.json": {
+        "values_and_junction_links_exact": true,
+        "polygons_in_db": false,
+        "polygon_bytes_not_in_db": 139049,
+        "not_in_db": [
+          "polygons (drawn on the map)",
+          "geometryVintage"
+        ],
+        "db_rebuildable": false,
+        "bytes": 179558,
+        "gzip_bytes": 48057,
+        "fetched_by_app": true
+      },
+      "sources.json": {
+        "stored_fields_exact": true,
+        "not_in_db": [
+          "downloadUrl",
+          "extent",
+          "limitations",
+          "metadataUrl",
+          "method",
+          "retrievedAt",
+          "sha256"
+        ],
+        "db_rebuildable": false,
+        "bytes": 6245,
+        "gzip_bytes": 2576,
+        "fetched_by_app": true
+      },
+      "context.json": {
+        "metrics_exact": true,
+        "data_gaps_exact": true,
+        "layers_in_db": [
+          "cfva-2025-2025-ca-0925"
+        ],
+        "layer_geometry_in_db": false,
+        "layer_polygon_bytes_not_in_db": 2055,
+        "not_in_db": [
+          "layer polygons and attributes",
+          "schemaVersion header"
+        ],
+        "db_rebuildable": false,
+        "bytes": 27882,
+        "gzip_bytes": 3909,
+        "fetched_by_app": true
+      },
+      "manifest.json": {
+        "not_in_db": [
+          "bounds, centre, projection origin, file checksums, capabilities detail (only a subset on the Dataset node)"
+        ],
+        "db_rebuildable": false,
+        "bytes": 1810,
+        "gzip_bytes": 926,
+        "fetched_by_app": true
+      },
+      "scenarios.json": {
+        "not_in_db": [
+          "scenario definitions: hazards geometry, icons, assumptions, sourceIds, aliases (the base DB is the blank state; a scenario adds Hazard nodes at run time)"
+        ],
+        "db_rebuildable": false,
+        "bytes": 3188,
+        "gzip_bytes": 1385,
+        "fetched_by_app": true
+      },
+      "quality.json": {
+        "not_in_db": [
+          "entire build-quality report"
+        ],
+        "fetched_by_app": false,
+        "db_rebuildable": false,
+        "bytes": 1626,
+        "gzip_bytes": 884
+      }
+    },
+    "db_bytes": 14544896,
+    "db_gzip_bytes": 1454705,
+    "json_bytes_total": 1916423,
+    "json_gzip_total": 303739
+  },
+  {
+    "territory": "monterosso",
+    "files": {
+      "roads.json": {
+        "junctions_and_geometry_exact": true,
+        "edges_length_class_name_way_exact": true,
+        "travel_time_equals_length_over_speed": true,
+        "exits_exact": true,
+        "not_in_db": [
+          "raw speed km/h per edge (kept only as time)",
+          "source/bbox header"
+        ],
+        "db_rebuildable": true,
+        "bytes": 2130950,
+        "gzip_bytes": 427451,
+        "fetched_by_app": true
+      },
+      "assets.json": {
+        "assets_exact": true,
+        "access_links_exact": true,
+        "keys_not_in_db": [
+          "roles"
+        ],
+        "db_rebuildable": false,
+        "bytes": 258445,
+        "gzip_bytes": 23283,
+        "fetched_by_app": true
+      },
+      "population.json": {
+        "values_and_junction_links_exact": true,
+        "polygons_in_db": false,
+        "polygon_bytes_not_in_db": 27446,
+        "not_in_db": [
+          "polygons (drawn on the map)",
+          "geometryVintage"
+        ],
+        "db_rebuildable": false,
+        "bytes": 44390,
+        "gzip_bytes": 11862,
+        "fetched_by_app": true
+      },
+      "sources.json": {
+        "stored_fields_exact": true,
+        "not_in_db": [
+          "downloadUrl",
+          "extent",
+          "limitations",
+          "metadataUrl",
+          "method",
+          "retrievedAt",
+          "sha256"
+        ],
+        "db_rebuildable": false,
+        "bytes": 4287,
+        "gzip_bytes": 1719,
+        "fetched_by_app": true
+      },
+      "context.json": {
+        "metrics_exact": true,
+        "data_gaps_exact": true,
+        "layers_in_db": [],
+        "layer_geometry_in_db": false,
+        "layer_polygon_bytes_not_in_db": 0,
+        "not_in_db": [
+          "layer polygons and attributes",
+          "schemaVersion header"
+        ],
+        "db_rebuildable": false,
+        "bytes": 11057,
+        "gzip_bytes": 1444,
+        "fetched_by_app": true
+      },
+      "manifest.json": {
+        "not_in_db": [
+          "bounds, centre, projection origin, file checksums, capabilities detail (only a subset on the Dataset node)"
+        ],
+        "db_rebuildable": false,
+        "bytes": 1820,
+        "gzip_bytes": 935,
+        "fetched_by_app": true
+      },
+      "scenarios.json": {
+        "not_in_db": [
+          "scenario definitions: hazards geometry, icons, assumptions, sourceIds, aliases (the base DB is the blank state; a scenario adds Hazard nodes at run time)"
+        ],
+        "db_rebuildable": false,
+        "bytes": 1899,
+        "gzip_bytes": 876,
+        "fetched_by_app": true
+      },
+      "quality.json": {
+        "not_in_db": [
+          "entire build-quality report"
+        ],
+        "fetched_by_app": false,
+        "db_rebuildable": false,
+        "bytes": 1726,
+        "gzip_bytes": 931
+      }
+    },
+    "db_bytes": 24969216,
+    "db_gzip_bytes": 2731220,
+    "json_bytes_total": 2454574,
+    "json_gzip_total": 468501
+  }
+]

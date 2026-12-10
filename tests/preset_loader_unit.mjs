@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import * as SH from "../web/secondary-hazards.js";
+const app=await readFile("web/app.js","utf8");
+const prep=new Function("SH",app.slice(app.indexOf("function presetDefinitions("),app.indexOf("function framePreset("))+"\nreturn presetDefinitions;")(SH);
+const fire={kind:"fire",eventKey:"f",label:"Fire",smoke:{direction:270,distance:2500,width:1400,intensity:.5}};
+const p=prep({hazards:[fire]});assert.equal(p.smoke[0].id,"f-smoke");assert.equal(p.smoke[0].parentLabel,"Fire");assert.equal(p.primaries.length,1);
+const flood={kind:"flood",eventKey:"w",label:"Water"},damage={kind:"zone",secondary:{id:"d",parent:"w",parentLabel:"Water",type:"debris"}};
+assert.equal(prep({hazards:[damage,flood]}).damage.length,1);
+assert.throws(()=>prep({hazards:[damage]}));assert.throws(()=>prep({hazards:[fire,fire]}));
+assert.throws(()=>prep({hazards:[{...fire,kind:"zone"}]}));assert.throws(()=>prep({hazards:[{...fire,smoke:{...fire.smoke,distance:1}}]}));
+console.log("Preset loader stable provenance and validation PASS");

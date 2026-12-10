@@ -1,0 +1,384 @@
+{
+ "territory": "paradise",
+ "commit": "0bab0dfcc3ce83cb97017507628efb2b21bcbca5",
+ "node": "v22.23.5",
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "cpus": 4,
+ "reps": 7,
+ "date_utc": "2026-12-07T23:18:43.821Z",
+ "dependencies": [
+  {
+   "territory": "paradise",
+   "scenario": "camp-fire",
+   "routes": 3,
+   "rail": false,
+   "proven_pairs": 0,
+   "proven_rail": 0,
+   "hypotheses": 1,
+   "verified": true,
+   "queries": 9,
+   "js_ms": {
+    "median": 0.29,
+    "min": 0.24,
+    "max": 0.96,
+    "n": 7
+   },
+   "js_plus_native_ms": {
+    "median": 935.55,
+    "min": 881.08,
+    "max": 1037.24,
+    "n": 7
+   }
+  },
+  {
+   "territory": "paradise",
+   "scenario": "camp-fire",
+   "routes": 3,
+   "rail": false,
+   "proven_pairs": 0,
+   "proven_rail": 0,
+   "hypotheses": 1,
+   "verified": true,
+   "queries": 9,
+   "js_ms": {
+    "median": 0.27,
+    "min": 0.25,
+    "max": 0.36,
+    "n": 7
+   },
+   "js_plus_native_ms": {
+    "median": 935.07,
+    "min": 886.37,
+    "max": 1065.32,
+    "n": 7
+   }
+  },
+  {
+   "territory": "paradise",
+   "scenario": "arterial-closure",
+   "routes": 3,
+   "rail": false,
+   "proven_pairs": 0,
+   "proven_rail": 0,
+   "hypotheses": 1,
+   "verified": true,
+   "queries": 9,
+   "js_ms": {
+    "median": 0.34,
+    "min": 0.32,
+    "max": 0.89,
+    "n": 7
+   },
+   "js_plus_native_ms": {
+    "median": 176.13,
+    "min": 170.47,
+    "max": 198.51,
+    "n": 7
+   }
+  },
+  {
+   "territory": "paradise",
+   "scenario": "arterial-closure",
+   "routes": 3,
+   "rail": false,
+   "proven_pairs": 0,
+   "proven_rail": 0,
+   "hypotheses": 1,
+   "verified": true,
+   "queries": 9,
+   "js_ms": {
+    "median": 0.37,
+    "min": 0.3,
+    "max": 1.06,
+    "n": 7
+   },
+   "js_plus_native_ms": {
+    "median": 188.08,
+    "min": 181.49,
+    "max": 190.81,
+    "n": 7
+   }
+  },
+  {
+   "territory": "paradise",
+   "scenario": "urban-cordon",
+   "routes": 2,
+   "rail": false,
+   "proven_pairs": 1,
+   "proven_rail": 0,
+   "hypotheses": 0,
+   "verified": true,
+   "queries": 5,
+   "js_ms": {
+    "median": 0.12,
+    "min": 0.11,
+    "max": 0.66,
+    "n": 7
+   },
+   "js_plus_native_ms": {
+    "median": 747.38,
+    "min": 729.94,
+    "max": 830.28,
+    "n": 7
+   }
+  },
+  {
+   "territory": "villasimius",
+   "scenario": "punta-molentis",
+   "routes": 2,
+   "rail": false,
+   "proven_pairs": 1,
+   "proven_rail": 0,
+   "hypotheses": 0,
+   "verified": true,
+   "queries": 5,
+   "js_ms": {
+    "median": 0.19,
+    "min": 0.14,
+    "max": 0.23,
+    "n": 7
+   },
+   "js_plus_native_ms": {
+    "median": 93.5,
+    "min": 88.87,
+    "max": 117.39,
+    "n": 7
+   }
+  },
+  {
+   "territory": "villasimius",
+   "scenario": "punta-molentis",
+   "routes": 2,
+   "rail": false,
+   "proven_pairs": 1,
+   "proven_rail": 0,
+   "hypotheses": 0,
+   "verified": true,
+   "queries": 5,
+   "js_ms": {
+    "median": 0.16,
+    "min": 0.14,
+    "max": 0.22,
+    "n": 7
+   },
+   "js_plus_native_ms": {
+    "median": 87.88,
+    "min": 80.98,
+    "max": 99.06,
+    "n": 7
+   }
+  },
+  {
+   "territory": "villasimius",
+   "scenario": "coastal-closure",
+   "routes": 1,
+   "rail": false,
+   "proven_pairs": 0,
+   "proven_rail": 0,
+   "hypotheses": 0,
+   "verified": true,
+   "queries": 2,
+   "js_ms": {
+    "median": 0.01,
+    "min": 0.01,
+    "max": 0.01,
+    "n": 7
+   },
+   "js_plus_native_ms": {
+    "median": 13.32,
+    "min": 13.21,
+    "max": 14.46,
+    "n": 7
+   }
+  },
+  {
+   "territory": "villasimius",
+   "scenario": "coastal-closure",
+   "routes": 1,
+   "rail": false,
+   "proven_pairs": 0,
+   "proven_rail": 0,
+   "hypotheses": 0,
+   "verified": true,
+   "queries": 2,
+   "js_ms": {
+    "median": 0.01,
+    "min": 0.01,
+    "max": 0.01,
+    "n": 7
+   },
+   "js_plus_native_ms": {
+    "median": 13.87,
+    "min": 13.47,
+    "max": 13.97,
+    "n": 7
+   }
+  },
+  {
+   "territory": "villasimius",
+   "scenario": "summer-emergency",
+   "routes": 1,
+   "rail": false,
+   "proven_pairs": 0,
+   "proven_rail": 0,
+   "hypotheses": 0,
+   "verified": true,
+   "queries": 2,
+   "js_ms": {
+    "median": 0.01,
+    "min": 0.01,
+    "max": 0.01,
+    "n": 7
+   },
+   "js_plus_native_ms": {
+    "median": 15.52,
+    "min": 14.79,
+    "max": 18.08,
+    "n": 7
+   }
+  },
+  {
+   "territory": "villasimius",
+   "scenario": "summer-emergency",
+   "routes": 1,
+   "rail": false,
+   "proven_pairs": 0,
+   "proven_rail": 0,
+   "hypotheses": 0,
+   "verified": true,
+   "queries": 2,
+   "js_ms": {
+    "median": 0.01,
+    "min": 0.01,
+    "max": 0.01,
+    "n": 7
+   },
+   "js_plus_native_ms": {
+    "median": 15.03,
+    "min": 14.81,
+    "max": 15.67,
+    "n": 7
+   }
+  },
+  {
+   "territory": "monterosso",
+   "scenario": "landslide",
+   "routes": 1,
+   "rail": true,
+   "proven_pairs": 0,
+   "proven_rail": 0,
+   "hypotheses": 0,
+   "verified": true,
+   "queries": 3,
+   "js_ms": {
+    "median": 0.36,
+    "min": 0.25,
+    "max": 1.62,
+    "n": 7
+   },
+   "js_plus_native_ms": {
+    "median": 66.17,
+    "min": 61.38,
+    "max": 98.8,
+    "n": 7
+   }
+  },
+  {
+   "territory": "monterosso",
+   "scenario": "landslide",
+   "routes": 1,
+   "rail": true,
+   "proven_pairs": 0,
+   "proven_rail": 1,
+   "hypotheses": 0,
+   "verified": true,
+   "queries": 3,
+   "js_ms": {
+    "median": 0.34,
+    "min": 0.32,
+    "max": 0.35,
+    "n": 7
+   },
+   "js_plus_native_ms": {
+    "median": 64,
+    "min": 62.92,
+    "max": 69.98,
+    "n": 7
+   }
+  },
+  {
+   "territory": "monterosso",
+   "scenario": "combined-disruption",
+   "routes": 1,
+   "rail": true,
+   "proven_pairs": 0,
+   "proven_rail": 1,
+   "hypotheses": 0,
+   "verified": true,
+   "queries": 3,
+   "js_ms": {
+    "median": 0.84,
+    "min": 0.56,
+    "max": 0.97,
+    "n": 7
+   },
+   "js_plus_native_ms": {
+    "median": 141.02,
+    "min": 138.08,
+    "max": 149.03,
+    "n": 7
+   }
+  },
+  {
+   "territory": "monterosso",
+   "scenario": "combined-disruption",
+   "routes": 1,
+   "rail": true,
+   "proven_pairs": 0,
+   "proven_rail": 1,
+   "hypotheses": 0,
+   "verified": true,
+   "queries": 3,
+   "js_ms": {
+    "median": 0.84,
+    "min": 0.45,
+    "max": 1.98,
+    "n": 7
+   },
+   "js_plus_native_ms": {
+    "median": 138.51,
+    "min": 135.61,
+    "max": 140.08,
+    "n": 7
+   }
+  }
+ ],
+ "command": "node tests/analysis_benchmark.mjs --reps=7",
+ "comparison": {
+  "scenario": "monterosso combined-disruption, run 1 (2 obstacles) vs run 2 (1 obstacle)",
+  "candidates_matched": 1,
+  "aggregate_match_ms": {
+   "median": 1.01,
+   "min": 0.97,
+   "max": 3.46,
+   "n": 7
+  },
+  "first_membership_comparison_ms_including_materialisation": 54.48,
+  "membership_comparison_ms": {
+   "median": 5.98,
+   "min": 5.62,
+   "max": 6.47,
+   "n": 7
+  },
+  "member_page_ms": {
+   "median": 9.46,
+   "min": 8.17,
+   "max": 14.03,
+   "n": 7
+  },
+  "analysis_run_ms": {
+   "run1": 743,
+   "run2": 131
+  }
+ }
+}

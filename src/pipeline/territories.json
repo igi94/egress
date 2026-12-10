@@ -1,0 +1,39 @@
+{
+  "_note": "Territory definitions. Bounds are [south, west, north, east]. roadBounds = routed network incl. buffer; analysisBounds = asset search area and Paradise census selection bounds. Italian census uses the whole municipality. Values are initial choices to be reviewed against the quality report.",
+  "territories": {
+    "paradise": {
+      "label": "Paradise", "region": "California", "country": "US", "locale": "en-US", "timezone": "America/Los_Angeles",
+      "center": [39.7596, -121.6219],
+      "roadBounds": [39.66, -121.74, 39.88, -121.50],
+      "analysisBounds": [39.70, -121.70, 39.84, -121.54],
+      "osmExtract": "north-america/us/california/norcal",
+      "osmFile": "norcal-latest.osm.pbf",
+      "population": {"provider": "tigerweb2020"},
+      "speedUnit": "mph",
+      "capabilityOverrides": {"historicalHazards": "partial"}
+    },
+    "villasimius": {
+      "label": "Villasimius", "region": "Sardegna", "country": "IT", "locale": "it-IT", "timezone": "Europe/Rome",
+      "center": [39.1425, 9.5230],
+      "roadBounds": [39.06, 9.40, 39.24, 9.64],
+      "analysisBounds": [39.08, 9.45, 39.20, 9.60],
+      "osmExtract": "europe/italy/isole",
+      "osmFile": "isole-latest.osm.pbf",
+      "population": {"provider": "istat2021", "shapefile": "R20_21/SHP/R20_21_WGS84.shp", "proCom": 111105},
+      "speedUnit": "kmh",
+      "tourism": {"comune": "Villasimius"},
+      "cfva": {"shapefile": "sardinia/perim2025/PERIMETRI-2025.shp", "code": "2025/CA/0925"},
+      "capabilityOverrides": {"historicalHazards": "partial"}
+    },
+    "monterosso": {
+      "label": "Monterosso al Mare", "region": "Liguria", "country": "IT", "locale": "it-IT", "timezone": "Europe/Rome",
+      "center": [44.1460, 9.6540],
+      "roadBounds": [44.08, 9.55, 44.22, 9.76],
+      "analysisBounds": [44.12, 9.62, 44.17, 9.69],
+      "osmExtract": "europe/italy/nord-ovest",
+      "osmFile": "nord-ovest-latest.osm.pbf",
+      "population": {"provider": "istat2021", "shapefile": "R07_21/SHP/R07_21_WGS84.shp", "proCom": 11019},
+      "speedUnit": "kmh"
+    }
+  }
+}

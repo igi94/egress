@@ -1,0 +1,909 @@
+{
+ "paradise": {
+  "labels": {
+   "Asset": {
+    "count": 1611,
+    "properties": [
+     "building",
+     "id",
+     "isolated",
+     "kind",
+     "lat",
+     "lon",
+     "name",
+     "response_lost",
+     "service",
+     "source_id",
+     "zone_id"
+    ]
+   },
+   "CensusBlock": {
+    "count": 498,
+    "properties": [
+     "id",
+     "population",
+     "reference_year",
+     "source_id"
+    ]
+   },
+   "ContextLayer": {
+    "count": 1,
+    "properties": [
+     "id",
+     "kind",
+     "label",
+     "note",
+     "polygons",
+     "source_id"
+    ]
+   },
+   "ContextMetric": {
+    "count": 3,
+    "properties": [
+     "caveat",
+     "derivation",
+     "id",
+     "label",
+     "period",
+     "scope",
+     "source_id",
+     "unit",
+     "value"
+    ]
+   },
+   "DataGap": {
+    "count": 4,
+    "properties": [
+     "capability",
+     "item",
+     "reason"
+    ]
+   },
+   "Dataset": {
+    "count": 1,
+    "properties": [
+     "cap_assets",
+     "cap_evacuation_zones",
+     "cap_historical_hazards",
+     "cap_population",
+     "cap_responders",
+     "cap_roads",
+     "cap_tourism",
+     "label",
+     "population_year",
+     "territory_id",
+     "version"
+    ]
+   },
+   "Exit": {
+    "count": 8,
+    "properties": [
+     "name",
+     "side"
+    ]
+   },
+   "Junction": {
+    "count": 31758,
+    "properties": [
+     "blocked",
+     "i",
+     "id",
+     "lat",
+     "lon",
+     "risk"
+    ]
+   },
+   "Source": {
+    "count": 6,
+    "properties": [
+     "attribution",
+     "id",
+     "license",
+     "license_evidence",
+     "license_url",
+     "publisher",
+     "redistributable",
+     "reference_period",
+     "status",
+     "title",
+     "url",
+     "usage"
+    ]
+   }
+  },
+  "relationships": {
+   "ACCESSES": {
+    "count": 1510,
+    "from": "Asset",
+    "to": "Junction",
+    "properties": [
+     "confidence",
+     "method",
+     "metres"
+    ]
+   },
+   "AT": {
+    "count": 8,
+    "from": "Exit",
+    "to": "Junction",
+    "properties": []
+   },
+   "CONTAINS": {
+    "count": 23731,
+    "from": "CensusBlock",
+    "to": "Junction",
+    "properties": []
+   },
+   "CONTAINS_ASSET": {
+    "count": 1611,
+    "from": "CensusBlock",
+    "to": "Asset",
+    "properties": []
+   },
+   "FROM_SOURCE": {
+    "count": 2112,
+    "from": "Asset",
+    "to": "Source",
+    "properties": []
+   },
+   "HAS_GAP": {
+    "count": 4,
+    "from": "Dataset",
+    "to": "DataGap",
+    "properties": []
+   },
+   "HAS_LAYER": {
+    "count": 1,
+    "from": "Dataset",
+    "to": "ContextLayer",
+    "properties": []
+   },
+   "HAS_METRIC": {
+    "count": 3,
+    "from": "Dataset",
+    "to": "ContextMetric",
+    "properties": []
+   },
+   "ROAD": {
+    "count": 63919,
+    "from": "Junction",
+    "to": "Junction",
+    "properties": [
+     "blocked",
+     "highway",
+     "k",
+     "length",
+     "name",
+     "stable_id",
+     "time",
+     "way_id"
+    ]
+   },
+   "USES": {
+    "count": 6,
+    "from": "Dataset",
+    "to": "Source",
+    "properties": []
+   }
+  },
+  "indexes": [
+   {
+    "id": 0,
+    "name": "index_1b9dcc97",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "LOOKUP",
+    "entityType": "RELATIONSHIP",
+    "labelsOrTypes": null,
+    "properties": null,
+    "indexProvider": "token-lookup-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "index_460996c0",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "LOOKUP",
+    "entityType": "NODE",
+    "labelsOrTypes": null,
+    "properties": null,
+    "indexProvider": "token-lookup-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "asset_id",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "RANGE",
+    "entityType": "NODE",
+    "labelsOrTypes": [
+     "Asset"
+    ],
+    "properties": [
+     "id"
+    ],
+    "indexProvider": "range-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "census_id",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "RANGE",
+    "entityType": "NODE",
+    "labelsOrTypes": [
+     "CensusBlock"
+    ],
+    "properties": [
+     "id"
+    ],
+    "indexProvider": "range-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "closure_k",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "RANGE",
+    "entityType": "NODE",
+    "labelsOrTypes": [
+     "ClosureSegment"
+    ],
+    "properties": [
+     "k"
+    ],
+    "indexProvider": "range-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "junction_i",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "RANGE",
+    "entityType": "NODE",
+    "labelsOrTypes": [
+     "Junction"
+    ],
+    "properties": [
+     "i"
+    ],
+    "indexProvider": "range-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "source_id",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "RANGE",
+    "entityType": "NODE",
+    "labelsOrTypes": [
+     "Source"
+    ],
+    "properties": [
+     "id"
+    ],
+    "indexProvider": "range-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   }
+  ]
+ },
+ "villasimius": {
+  "labels": {
+   "Asset": {
+    "count": 3702,
+    "properties": [
+     "building",
+     "id",
+     "isolated",
+     "kind",
+     "lat",
+     "lon",
+     "name",
+     "response_lost",
+     "service",
+     "source_id",
+     "zone_id"
+    ]
+   },
+   "CensusBlock": {
+    "count": 121,
+    "properties": [
+     "id",
+     "population",
+     "reference_year",
+     "source_id"
+    ]
+   },
+   "ContextLayer": {
+    "count": 1,
+    "properties": [
+     "id",
+     "kind",
+     "label",
+     "note",
+     "polygons",
+     "source_id"
+    ]
+   },
+   "ContextMetric": {
+    "count": 68,
+    "properties": [
+     "caveat",
+     "derivation",
+     "id",
+     "label",
+     "period",
+     "scope",
+     "source_id",
+     "unit",
+     "value"
+    ]
+   },
+   "DataGap": {
+    "count": 4,
+    "properties": [
+     "capability",
+     "item",
+     "reason"
+    ]
+   },
+   "Dataset": {
+    "count": 1,
+    "properties": [
+     "cap_assets",
+     "cap_evacuation_zones",
+     "cap_historical_hazards",
+     "cap_population",
+     "cap_responders",
+     "cap_roads",
+     "cap_tourism",
+     "label",
+     "population_year",
+     "territory_id",
+     "version"
+    ]
+   },
+   "Exit": {
+    "count": 5,
+    "properties": [
+     "name",
+     "side"
+    ]
+   },
+   "Junction": {
+    "count": 8153,
+    "properties": [
+     "blocked",
+     "i",
+     "id",
+     "lat",
+     "lon",
+     "risk"
+    ]
+   },
+   "Source": {
+    "count": 6,
+    "properties": [
+     "attribution",
+     "id",
+     "license",
+     "license_evidence",
+     "license_url",
+     "publisher",
+     "redistributable",
+     "reference_period",
+     "status",
+     "title",
+     "url",
+     "usage"
+    ]
+   }
+  },
+  "relationships": {
+   "ACCESSES": {
+    "count": 3296,
+    "from": "Asset",
+    "to": "Junction",
+    "properties": [
+     "confidence",
+     "method",
+     "metres"
+    ]
+   },
+   "AT": {
+    "count": 5,
+    "from": "Exit",
+    "to": "Junction",
+    "properties": []
+   },
+   "CONTAINS": {
+    "count": 4431,
+    "from": "CensusBlock",
+    "to": "Junction",
+    "properties": []
+   },
+   "CONTAINS_ASSET": {
+    "count": 3217,
+    "from": "CensusBlock",
+    "to": "Asset",
+    "properties": []
+   },
+   "FROM_SOURCE": {
+    "count": 3891,
+    "from": "CensusBlock",
+    "to": "Source",
+    "properties": []
+   },
+   "HAS_GAP": {
+    "count": 4,
+    "from": "Dataset",
+    "to": "DataGap",
+    "properties": []
+   },
+   "HAS_LAYER": {
+    "count": 1,
+    "from": "Dataset",
+    "to": "ContextLayer",
+    "properties": []
+   },
+   "HAS_METRIC": {
+    "count": 68,
+    "from": "Dataset",
+    "to": "ContextMetric",
+    "properties": []
+   },
+   "ROAD": {
+    "count": 15692,
+    "from": "Junction",
+    "to": "Junction",
+    "properties": [
+     "blocked",
+     "highway",
+     "k",
+     "length",
+     "name",
+     "stable_id",
+     "time",
+     "way_id"
+    ]
+   },
+   "USES": {
+    "count": 6,
+    "from": "Dataset",
+    "to": "Source",
+    "properties": []
+   }
+  },
+  "indexes": [
+   {
+    "id": 0,
+    "name": "index_1b9dcc97",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "LOOKUP",
+    "entityType": "RELATIONSHIP",
+    "labelsOrTypes": null,
+    "properties": null,
+    "indexProvider": "token-lookup-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "index_460996c0",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "LOOKUP",
+    "entityType": "NODE",
+    "labelsOrTypes": null,
+    "properties": null,
+    "indexProvider": "token-lookup-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "asset_id",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "RANGE",
+    "entityType": "NODE",
+    "labelsOrTypes": [
+     "Asset"
+    ],
+    "properties": [
+     "id"
+    ],
+    "indexProvider": "range-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "census_id",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "RANGE",
+    "entityType": "NODE",
+    "labelsOrTypes": [
+     "CensusBlock"
+    ],
+    "properties": [
+     "id"
+    ],
+    "indexProvider": "range-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "closure_k",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "RANGE",
+    "entityType": "NODE",
+    "labelsOrTypes": [
+     "ClosureSegment"
+    ],
+    "properties": [
+     "k"
+    ],
+    "indexProvider": "range-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "junction_i",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "RANGE",
+    "entityType": "NODE",
+    "labelsOrTypes": [
+     "Junction"
+    ],
+    "properties": [
+     "i"
+    ],
+    "indexProvider": "range-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "source_id",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "RANGE",
+    "entityType": "NODE",
+    "labelsOrTypes": [
+     "Source"
+    ],
+    "properties": [
+     "id"
+    ],
+    "indexProvider": "range-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   }
+  ]
+ },
+ "monterosso": {
+  "labels": {
+   "Asset": {
+    "count": 1155,
+    "properties": [
+     "building",
+     "id",
+     "isolated",
+     "kind",
+     "lat",
+     "lon",
+     "name",
+     "response_lost",
+     "service",
+     "source_id",
+     "zone_id"
+    ]
+   },
+   "CensusBlock": {
+    "count": 36,
+    "properties": [
+     "id",
+     "population",
+     "reference_year",
+     "source_id"
+    ]
+   },
+   "ContextMetric": {
+    "count": 23,
+    "properties": [
+     "caveat",
+     "derivation",
+     "id",
+     "label",
+     "period",
+     "scope",
+     "source_id",
+     "unit",
+     "value"
+    ]
+   },
+   "DataGap": {
+    "count": 6,
+    "properties": [
+     "capability",
+     "item",
+     "reason"
+    ]
+   },
+   "Dataset": {
+    "count": 1,
+    "properties": [
+     "cap_assets",
+     "cap_evacuation_zones",
+     "cap_historical_hazards",
+     "cap_population",
+     "cap_responders",
+     "cap_roads",
+     "cap_tourism",
+     "label",
+     "population_year",
+     "territory_id",
+     "version"
+    ]
+   },
+   "Exit": {
+    "count": 10,
+    "properties": [
+     "name",
+     "side"
+    ]
+   },
+   "Junction": {
+    "count": 20101,
+    "properties": [
+     "blocked",
+     "i",
+     "id",
+     "lat",
+     "lon",
+     "risk"
+    ]
+   },
+   "Source": {
+    "count": 5,
+    "properties": [
+     "attribution",
+     "id",
+     "license",
+     "license_evidence",
+     "license_url",
+     "publisher",
+     "redistributable",
+     "reference_period",
+     "status",
+     "title",
+     "url",
+     "usage"
+    ]
+   }
+  },
+  "relationships": {
+   "ACCESSES": {
+    "count": 975,
+    "from": "Asset",
+    "to": "Junction",
+    "properties": [
+     "confidence",
+     "method",
+     "metres"
+    ]
+   },
+   "AT": {
+    "count": 10,
+    "from": "Exit",
+    "to": "Junction",
+    "properties": []
+   },
+   "CONTAINS": {
+    "count": 2064,
+    "from": "CensusBlock",
+    "to": "Junction",
+    "properties": []
+   },
+   "CONTAINS_ASSET": {
+    "count": 646,
+    "from": "CensusBlock",
+    "to": "Asset",
+    "properties": []
+   },
+   "FROM_SOURCE": {
+    "count": 1214,
+    "from": "CensusBlock",
+    "to": "Source",
+    "properties": []
+   },
+   "HAS_GAP": {
+    "count": 6,
+    "from": "Dataset",
+    "to": "DataGap",
+    "properties": []
+   },
+   "HAS_METRIC": {
+    "count": 23,
+    "from": "Dataset",
+    "to": "ContextMetric",
+    "properties": []
+   },
+   "ROAD": {
+    "count": 39898,
+    "from": "Junction",
+    "to": "Junction",
+    "properties": [
+     "blocked",
+     "highway",
+     "k",
+     "length",
+     "name",
+     "stable_id",
+     "time",
+     "way_id"
+    ]
+   },
+   "USES": {
+    "count": 5,
+    "from": "Dataset",
+    "to": "Source",
+    "properties": []
+   }
+  },
+  "indexes": [
+   {
+    "id": 0,
+    "name": "index_1b9dcc97",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "LOOKUP",
+    "entityType": "RELATIONSHIP",
+    "labelsOrTypes": null,
+    "properties": null,
+    "indexProvider": "token-lookup-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "index_460996c0",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "LOOKUP",
+    "entityType": "NODE",
+    "labelsOrTypes": null,
+    "properties": null,
+    "indexProvider": "token-lookup-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "asset_id",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "RANGE",
+    "entityType": "NODE",
+    "labelsOrTypes": [
+     "Asset"
+    ],
+    "properties": [
+     "id"
+    ],
+    "indexProvider": "range-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "census_id",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "RANGE",
+    "entityType": "NODE",
+    "labelsOrTypes": [
+     "CensusBlock"
+    ],
+    "properties": [
+     "id"
+    ],
+    "indexProvider": "range-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "closure_k",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "RANGE",
+    "entityType": "NODE",
+    "labelsOrTypes": [
+     "ClosureSegment"
+    ],
+    "properties": [
+     "k"
+    ],
+    "indexProvider": "range-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "junction_i",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "RANGE",
+    "entityType": "NODE",
+    "labelsOrTypes": [
+     "Junction"
+    ],
+    "properties": [
+     "i"
+    ],
+    "indexProvider": "range-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   },
+   {
+    "id": 0,
+    "name": "source_id",
+    "state": "ONLINE",
+    "populationPercent": 100.0,
+    "type": "RANGE",
+    "entityType": "NODE",
+    "labelsOrTypes": [
+     "Source"
+    ],
+    "properties": [
+     "id"
+    ],
+    "indexProvider": "range-1.0",
+    "owningConstraint": null,
+    "lastRead": null,
+    "readCount": 0
+   }
+  ]
+ }
+}

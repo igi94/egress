@@ -1,0 +1,475 @@
+{
+ "generated": "2026-12-09T21:20:29.337Z",
+ "commit": "8f580a2a33cfc0d28b5475080726abf654421283",
+ "command": "node tests/resilience_benchmark.mjs --reps=3",
+ "repetitions": 3,
+ "environment": {
+  "node": "v25.3.0",
+  "os": "Darwin 27.2.0",
+  "cpu": "Apple M1",
+  "cores": 8,
+  "ram_gb": 8,
+  "runtime": "Node harness, real web/app.js and bundled Relate WASM, DOM stubbed"
+ },
+ "data_checksums_sha256": {
+  "villasimius": {
+   "roads.json": "8d366f5e4b2a40939e139b27470528c97acf19f128a506e2f8a7d78c37281a34",
+   "assets.json": "e2253a3c1f10a554cce37d1e95a505f9f90a87c0c8cc56fbca87d701cd86add5",
+   "population.json": "84c5bde56144079f1f2361558500dfec585f22539440dfc614f813d3ddf414a3",
+   "scenarios.json": "3098d85a37b49e7d226c9827e128d9a67913da7cc8d24712d93454dfdfa4132e",
+   "sources.json": "61349250bd1e2ea1c07cd40fd2bb97ba47ac1c516fbcd8966b0f5254cb58e652",
+   "context.json": "5c6af7ad3e3ae4f671408fc4a729510dd3ff0257ec7ecdcd1978aa77a726d142",
+   "quality.json": "446119719f10c4ebe64b39d6dbedf4e86de14d2c7a671b1b2146e4a6d2bbd878",
+   "transport.json": "051f94fc2e550028b9235f05255c2d48ee65959ed35f1efccb2aba58d40e8b7e"
+  }
+ },
+ "p95_rule": "p95 is reported only with at least 20 measurements",
+ "combined_only_found": [],
+ "results": [
+  {
+   "territory": "villasimius",
+   "kind": "preset",
+   "scenario": "punta-molentis",
+   "status": "complete",
+   "active_actions": 1,
+   "tested_singles": 1,
+   "eligible_pairs": 0,
+   "tested_pairs": 0,
+   "exhaustive": true,
+   "interaction_tested_pairs": 0,
+   "ledger": "verified",
+   "ledger_writes": 40,
+   "variants_computed": 2,
+   "cache_hits": 1,
+   "total_ms": {
+    "median": 30,
+    "min": 29,
+    "max": 436,
+    "n": 3
+   },
+   "analysis_ms": {
+    "median": 7,
+    "min": 7,
+    "max": 9,
+    "n": 3
+   },
+   "ledger_ms": {
+    "median": 24,
+    "min": 22,
+    "max": 427,
+    "n": 3
+   },
+   "variant_ms": {
+    "median": 2.1,
+    "min": 2,
+    "max": 2.6,
+    "n": 3
+   },
+   "variant_p95_ms": "n/a (<20 measurements)",
+   "sampled_heap_mb": 33,
+   "per_metric": {
+    "nodes": {
+     "single_best_recovered": 30,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": true
+    },
+    "buildings": {
+     "single_best_recovered": 0,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": true
+    },
+    "services": {
+     "single_best_recovered": 0,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": true
+    },
+    "responders": {
+     "single_best_recovered": 0,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": true
+    },
+    "healthcare": {
+     "single_best_recovered": 0,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": true
+    },
+    "food": {
+     "single_best_recovered": 0,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": true
+    },
+    "fuel": {
+     "single_best_recovered": 0,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": true
+    },
+    "zones": {
+     "single_best_recovered": 1,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": true
+    }
+   }
+  },
+  {
+   "territory": "villasimius",
+   "kind": "preset",
+   "scenario": "coastal-closure",
+   "status": "complete",
+   "active_actions": 1,
+   "tested_singles": 1,
+   "eligible_pairs": 0,
+   "tested_pairs": 0,
+   "exhaustive": true,
+   "interaction_tested_pairs": 0,
+   "ledger": "verified",
+   "ledger_writes": 46,
+   "variants_computed": 2,
+   "cache_hits": 1,
+   "total_ms": {
+    "median": 229,
+    "min": 227,
+    "max": 229,
+    "n": 3
+   },
+   "analysis_ms": {
+    "median": 10,
+    "min": 9,
+    "max": 11,
+    "n": 3
+   },
+   "ledger_ms": {
+    "median": 219,
+    "min": 216,
+    "max": 219,
+    "n": 3
+   },
+   "variant_ms": {
+    "median": 2.5,
+    "min": 2.3,
+    "max": 2.7,
+    "n": 3
+   },
+   "variant_p95_ms": "n/a (<20 measurements)",
+   "sampled_heap_mb": 32,
+   "per_metric": {
+    "nodes": {
+     "single_best_recovered": 895,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": true
+    },
+    "buildings": {
+     "single_best_recovered": 465,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": true
+    },
+    "services": {
+     "single_best_recovered": 9,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": true
+    },
+    "responders": {
+     "single_best_recovered": 468,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": true
+    },
+    "healthcare": {
+     "single_best_recovered": 322,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": true
+    },
+    "food": {
+     "single_best_recovered": 241,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": true
+    },
+    "fuel": {
+     "single_best_recovered": 468,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": true
+    },
+    "zones": {
+     "single_best_recovered": 23,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": true
+    }
+   }
+  },
+  {
+   "territory": "villasimius",
+   "kind": "preset",
+   "scenario": "summer-emergency",
+   "status": "complete",
+   "active_actions": 2,
+   "tested_singles": 2,
+   "eligible_pairs": 1,
+   "tested_pairs": 1,
+   "exhaustive": true,
+   "interaction_tested_pairs": 1,
+   "ledger": "verified",
+   "ledger_writes": 100,
+   "variants_computed": 4,
+   "cache_hits": 4,
+   "total_ms": {
+    "median": 376,
+    "min": 372,
+    "max": 391,
+    "n": 3
+   },
+   "analysis_ms": {
+    "median": 19,
+    "min": 19,
+    "max": 20,
+    "n": 3
+   },
+   "ledger_ms": {
+    "median": 356,
+    "min": 351,
+    "max": 372,
+    "n": 3
+   },
+   "variant_ms": {
+    "median": 2.1,
+    "min": 2,
+    "max": 2.1,
+    "n": 3
+   },
+   "variant_p95_ms": "n/a (<20 measurements)",
+   "sampled_heap_mb": 47,
+   "per_metric": {
+    "nodes": {
+     "single_best_recovered": 895,
+     "pair_best_recovered": 964,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "buildings": {
+     "single_best_recovered": 465,
+     "pair_best_recovered": 466,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "services": {
+     "single_best_recovered": 9,
+     "pair_best_recovered": 9,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "responders": {
+     "single_best_recovered": 468,
+     "pair_best_recovered": 469,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "healthcare": {
+     "single_best_recovered": 322,
+     "pair_best_recovered": 323,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "food": {
+     "single_best_recovered": 241,
+     "pair_best_recovered": 242,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "fuel": {
+     "single_best_recovered": 468,
+     "pair_best_recovered": 469,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "zones": {
+     "single_best_recovered": 23,
+     "pair_best_recovered": 25,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    }
+   }
+  },
+  {
+   "territory": "villasimius",
+   "kind": "authored",
+   "scenario": "authored-two-fires",
+   "authored_definition": [
+    {
+     "lat": 39.1425,
+     "lon": 9.513,
+     "r": 350
+    },
+    {
+     "lat": 39.146499999999996,
+     "lon": 9.530999999999999,
+     "r": 350
+    }
+   ],
+   "authored_checksum": "105c004f908b889a7d8318b889a81c585c5c0adbd75fdc702c6177ee96199690",
+   "status": "complete",
+   "active_actions": 2,
+   "tested_singles": 2,
+   "eligible_pairs": 1,
+   "tested_pairs": 1,
+   "exhaustive": true,
+   "interaction_tested_pairs": 1,
+   "ledger": "verified",
+   "ledger_writes": 108,
+   "variants_computed": 4,
+   "cache_hits": 4,
+   "total_ms": {
+    "median": 429,
+    "min": 424,
+    "max": 430,
+    "n": 3
+   },
+   "analysis_ms": {
+    "median": 16,
+    "min": 15,
+    "max": 16,
+    "n": 3
+   },
+   "ledger_ms": {
+    "median": 413,
+    "min": 408,
+    "max": 414,
+    "n": 3
+   },
+   "variant_ms": {
+    "median": 2,
+    "min": 1.7,
+    "max": 2.1,
+    "n": 3
+   },
+   "variant_p95_ms": "n/a (<20 measurements)",
+   "sampled_heap_mb": 44,
+   "per_metric": {
+    "nodes": {
+     "single_best_recovered": 108,
+     "pair_best_recovered": 193,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "buildings": {
+     "single_best_recovered": 73,
+     "pair_best_recovered": 77,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "services": {
+     "single_best_recovered": 4,
+     "pair_best_recovered": 4,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "responders": {
+     "single_best_recovered": 86,
+     "pair_best_recovered": 90,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "healthcare": {
+     "single_best_recovered": 73,
+     "pair_best_recovered": 77,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "food": {
+     "single_best_recovered": 73,
+     "pair_best_recovered": 77,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "fuel": {
+     "single_best_recovered": 3284,
+     "pair_best_recovered": 3288,
+     "pair_best_joint_extra": 4,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "zones": {
+     "single_best_recovered": 4,
+     "pair_best_recovered": 7,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    }
+   }
+  }
+ ]
+}

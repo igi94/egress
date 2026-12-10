@@ -1,0 +1,608 @@
+{
+ "generated": "2026-12-09T21:20:47.523Z",
+ "commit": "8f580a2a33cfc0d28b5475080726abf654421283",
+ "command": "node tests/resilience_benchmark.mjs --reps=3",
+ "repetitions": 3,
+ "environment": {
+  "node": "v25.3.0",
+  "os": "Darwin 27.2.0",
+  "cpu": "Apple M1",
+  "cores": 8,
+  "ram_gb": 8,
+  "runtime": "Node harness, real web/app.js and bundled Relate WASM, DOM stubbed"
+ },
+ "data_checksums_sha256": {
+  "monterosso": {
+   "roads.json": "88f2986d638fc46aa3036ac182704e0102f267f8f4c76fcef500ab9df872d192",
+   "assets.json": "e40aa19e1cdddbce203117402724bc497dde4d13a40f16dbac9fe48ce05ff0c4",
+   "population.json": "a27225a5a769d0da11378515a7e1da3797eb85bff4abc1f5a6cd311155a73c7c",
+   "scenarios.json": "e36e9a8bec2ff4b4ff73b2b9a37d36d3b1c67291db061a1853dffc551e336fae",
+   "sources.json": "ba8260e9bd42cf285b170c100bca59211fbc0a9e352f1bee7c455fee66a066f3",
+   "context.json": "a9d5dc11f07d88942b960013dd3b3c7232efcb36a19582e3da9ef910bebffcc1",
+   "quality.json": "daf26b3b4af63f9b491b7918968a4d3bea2c0e984bb74b0327bed770a1169c58",
+   "transport.json": "b1f2bb1e85f3e8c7f9e2202119a67572bfd6772a58da206928fdb6a3dbfae1c6"
+  }
+ },
+ "p95_rule": "p95 is reported only with at least 20 measurements",
+ "combined_only_found": [
+  {
+   "territory": "monterosso",
+   "scenario": "combined-disruption",
+   "kind": "preset",
+   "metric": "nodes",
+   "combined_only": 431,
+   "pair": [
+    "h015",
+    "h016"
+   ]
+  },
+  {
+   "territory": "monterosso",
+   "scenario": "combined-disruption",
+   "kind": "preset",
+   "metric": "buildings",
+   "combined_only": 235,
+   "pair": [
+    "h015",
+    "h016"
+   ]
+  },
+  {
+   "territory": "monterosso",
+   "scenario": "combined-disruption",
+   "kind": "preset",
+   "metric": "services",
+   "combined_only": 12,
+   "pair": [
+    "h015",
+    "h016"
+   ]
+  },
+  {
+   "territory": "monterosso",
+   "scenario": "combined-disruption",
+   "kind": "preset",
+   "metric": "responders",
+   "combined_only": 237,
+   "pair": [
+    "h015",
+    "h016"
+   ]
+  },
+  {
+   "territory": "monterosso",
+   "scenario": "combined-disruption",
+   "kind": "preset",
+   "metric": "healthcare",
+   "combined_only": 237,
+   "pair": [
+    "h015",
+    "h016"
+   ]
+  },
+  {
+   "territory": "monterosso",
+   "scenario": "combined-disruption",
+   "kind": "preset",
+   "metric": "zones",
+   "combined_only": 12,
+   "pair": [
+    "h015",
+    "h016"
+   ]
+  },
+  {
+   "territory": "monterosso",
+   "scenario": "authored-two-fires",
+   "kind": "authored",
+   "metric": "nodes",
+   "combined_only": 7,
+   "pair": [
+    "h021",
+    "h022"
+   ]
+  },
+  {
+   "territory": "monterosso",
+   "scenario": "authored-two-fires",
+   "kind": "authored",
+   "metric": "buildings",
+   "combined_only": 6,
+   "pair": [
+    "h021",
+    "h022"
+   ]
+  },
+  {
+   "territory": "monterosso",
+   "scenario": "authored-two-fires",
+   "kind": "authored",
+   "metric": "services",
+   "combined_only": 1,
+   "pair": [
+    "h021",
+    "h022"
+   ]
+  },
+  {
+   "territory": "monterosso",
+   "scenario": "authored-two-fires",
+   "kind": "authored",
+   "metric": "responders",
+   "combined_only": 29,
+   "pair": [
+    "h021",
+    "h022"
+   ]
+  },
+  {
+   "territory": "monterosso",
+   "scenario": "authored-two-fires",
+   "kind": "authored",
+   "metric": "healthcare",
+   "combined_only": 6,
+   "pair": [
+    "h021",
+    "h022"
+   ]
+  },
+  {
+   "territory": "monterosso",
+   "scenario": "authored-two-fires",
+   "kind": "authored",
+   "metric": "food",
+   "combined_only": 6,
+   "pair": [
+    "h021",
+    "h022"
+   ]
+  }
+ ],
+ "results": [
+  {
+   "territory": "monterosso",
+   "kind": "preset",
+   "scenario": "flood-2011",
+   "status": "complete",
+   "active_actions": 2,
+   "tested_singles": 2,
+   "eligible_pairs": 1,
+   "tested_pairs": 1,
+   "exhaustive": true,
+   "interaction_tested_pairs": 1,
+   "ledger": "verified",
+   "ledger_writes": 94,
+   "variants_computed": 4,
+   "cache_hits": 4,
+   "total_ms": {
+    "median": 107,
+    "min": 105,
+    "max": 386,
+    "n": 3
+   },
+   "analysis_ms": {
+    "median": 16,
+    "min": 15,
+    "max": 18,
+    "n": 3
+   },
+   "ledger_ms": {
+    "median": 91,
+    "min": 90,
+    "max": 367,
+    "n": 3
+   },
+   "variant_ms": {
+    "median": 2,
+    "min": 2,
+    "max": 2.3,
+    "n": 3
+   },
+   "variant_p95_ms": "n/a (<20 measurements)",
+   "sampled_heap_mb": 87,
+   "per_metric": {
+    "nodes": {
+     "single_best_recovered": 51,
+     "pair_best_recovered": 80,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "buildings": {
+     "single_best_recovered": 46,
+     "pair_best_recovered": 48,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "services": {
+     "single_best_recovered": 4,
+     "pair_best_recovered": 4,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "responders": {
+     "single_best_recovered": 46,
+     "pair_best_recovered": 48,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "healthcare": {
+     "single_best_recovered": 46,
+     "pair_best_recovered": 48,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "food": {
+     "single_best_recovered": 46,
+     "pair_best_recovered": 48,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "fuel": {
+     "single_best_recovered": null,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": false
+    },
+    "zones": {
+     "single_best_recovered": 6,
+     "pair_best_recovered": 7,
+     "pair_best_joint_extra": 1,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    }
+   }
+  },
+  {
+   "territory": "monterosso",
+   "kind": "preset",
+   "scenario": "landslide",
+   "status": "complete",
+   "active_actions": 2,
+   "tested_singles": 2,
+   "eligible_pairs": 1,
+   "tested_pairs": 1,
+   "exhaustive": true,
+   "interaction_tested_pairs": 1,
+   "ledger": "verified",
+   "ledger_writes": 106,
+   "variants_computed": 4,
+   "cache_hits": 4,
+   "total_ms": {
+    "median": 133,
+    "min": 132,
+    "max": 137,
+    "n": 3
+   },
+   "analysis_ms": {
+    "median": 15,
+    "min": 14,
+    "max": 16,
+    "n": 3
+   },
+   "ledger_ms": {
+    "median": 118,
+    "min": 118,
+    "max": 121,
+    "n": 3
+   },
+   "variant_ms": {
+    "median": 2.3,
+    "min": 2,
+    "max": 2.3,
+    "n": 3
+   },
+   "variant_p95_ms": "n/a (<20 measurements)",
+   "sampled_heap_mb": 102,
+   "per_metric": {
+    "nodes": {
+     "single_best_recovered": 168,
+     "pair_best_recovered": 180,
+     "pair_best_joint_extra": 6,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "buildings": {
+     "single_best_recovered": 12,
+     "pair_best_recovered": 17,
+     "pair_best_joint_extra": 4,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "services": {
+     "single_best_recovered": 1,
+     "pair_best_recovered": 2,
+     "pair_best_joint_extra": 1,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "responders": {
+     "single_best_recovered": 12,
+     "pair_best_recovered": 18,
+     "pair_best_joint_extra": 5,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "healthcare": {
+     "single_best_recovered": 12,
+     "pair_best_recovered": 18,
+     "pair_best_joint_extra": 5,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "food": {
+     "single_best_recovered": 12,
+     "pair_best_recovered": 18,
+     "pair_best_joint_extra": 5,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "fuel": {
+     "single_best_recovered": null,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": false
+    },
+    "zones": {
+     "single_best_recovered": 0,
+     "pair_best_recovered": 3,
+     "pair_best_joint_extra": 3,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    }
+   }
+  },
+  {
+   "territory": "monterosso",
+   "kind": "preset",
+   "scenario": "combined-disruption",
+   "status": "complete",
+   "active_actions": 2,
+   "tested_singles": 2,
+   "eligible_pairs": 1,
+   "tested_pairs": 1,
+   "exhaustive": true,
+   "interaction_tested_pairs": 1,
+   "ledger": "verified",
+   "ledger_writes": 104,
+   "variants_computed": 4,
+   "cache_hits": 4,
+   "total_ms": {
+    "median": 258,
+    "min": 253,
+    "max": 260,
+    "n": 3
+   },
+   "analysis_ms": {
+    "median": 15,
+    "min": 14,
+    "max": 16,
+    "n": 3
+   },
+   "ledger_ms": {
+    "median": 243,
+    "min": 240,
+    "max": 244,
+    "n": 3
+   },
+   "variant_ms": {
+    "median": 2,
+    "min": 2,
+    "max": 2.4,
+    "n": 3
+   },
+   "variant_p95_ms": "n/a (<20 measurements)",
+   "sampled_heap_mb": 94,
+   "per_metric": {
+    "nodes": {
+     "single_best_recovered": 457,
+     "pair_best_recovered": 475,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 431,
+     "max_combined_only": 431,
+     "available": true
+    },
+    "buildings": {
+     "single_best_recovered": 249,
+     "pair_best_recovered": 255,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 235,
+     "max_combined_only": 235,
+     "available": true
+    },
+    "services": {
+     "single_best_recovered": 15,
+     "pair_best_recovered": 15,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 12,
+     "max_combined_only": 12,
+     "available": true
+    },
+    "responders": {
+     "single_best_recovered": 252,
+     "pair_best_recovered": 258,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 237,
+     "max_combined_only": 237,
+     "available": true
+    },
+    "healthcare": {
+     "single_best_recovered": 252,
+     "pair_best_recovered": 258,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 237,
+     "max_combined_only": 237,
+     "available": true
+    },
+    "food": {
+     "single_best_recovered": 15,
+     "pair_best_recovered": 21,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    },
+    "fuel": {
+     "single_best_recovered": null,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": false
+    },
+    "zones": {
+     "single_best_recovered": 16,
+     "pair_best_recovered": 17,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 12,
+     "max_combined_only": 12,
+     "available": true
+    }
+   }
+  },
+  {
+   "territory": "monterosso",
+   "kind": "authored",
+   "scenario": "authored-two-fires",
+   "authored_definition": [
+    {
+     "lat": 44.146,
+     "lon": 9.65,
+     "r": 350
+    },
+    {
+     "lat": 44.148,
+     "lon": 9.658,
+     "r": 350
+    }
+   ],
+   "authored_checksum": "ff81f1908798301e8d11c16cb95d71dbf18faf8e4115f2ec0deebaead6658ac3",
+   "status": "complete",
+   "active_actions": 2,
+   "tested_singles": 2,
+   "eligible_pairs": 1,
+   "tested_pairs": 1,
+   "exhaustive": true,
+   "interaction_tested_pairs": 1,
+   "ledger": "verified",
+   "ledger_writes": 114,
+   "variants_computed": 4,
+   "cache_hits": 4,
+   "total_ms": {
+    "median": 349,
+    "min": 343,
+    "max": 349,
+    "n": 3
+   },
+   "analysis_ms": {
+    "median": 19,
+    "min": 19,
+    "max": 19,
+    "n": 3
+   },
+   "ledger_ms": {
+    "median": 330,
+    "min": 323,
+    "max": 330,
+    "n": 3
+   },
+   "variant_ms": {
+    "median": 2.1,
+    "min": 2,
+    "max": 2.1,
+    "n": 3
+   },
+   "variant_p95_ms": "n/a (<20 measurements)",
+   "sampled_heap_mb": 84,
+   "per_metric": {
+    "nodes": {
+     "single_best_recovered": 357,
+     "pair_best_recovered": 592,
+     "pair_best_joint_extra": 8,
+     "pair_best_overlap": 7,
+     "max_combined_only": 7,
+     "available": true
+    },
+    "buildings": {
+     "single_best_recovered": 174,
+     "pair_best_recovered": 345,
+     "pair_best_joint_extra": 6,
+     "pair_best_overlap": 6,
+     "max_combined_only": 6,
+     "available": true
+    },
+    "services": {
+     "single_best_recovered": 18,
+     "pair_best_recovered": 34,
+     "pair_best_joint_extra": 1,
+     "pair_best_overlap": 1,
+     "max_combined_only": 1,
+     "available": true
+    },
+    "responders": {
+     "single_best_recovered": 203,
+     "pair_best_recovered": 351,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 29,
+     "max_combined_only": 29,
+     "available": true
+    },
+    "healthcare": {
+     "single_best_recovered": 177,
+     "pair_best_recovered": 351,
+     "pair_best_joint_extra": 6,
+     "pair_best_overlap": 6,
+     "max_combined_only": 6,
+     "available": true
+    },
+    "food": {
+     "single_best_recovered": 180,
+     "pair_best_recovered": 328,
+     "pair_best_joint_extra": 0,
+     "pair_best_overlap": 6,
+     "max_combined_only": 6,
+     "available": true
+    },
+    "fuel": {
+     "single_best_recovered": null,
+     "pair_best_recovered": null,
+     "pair_best_joint_extra": null,
+     "pair_best_overlap": null,
+     "max_combined_only": null,
+     "available": false
+    },
+    "zones": {
+     "single_best_recovered": 15,
+     "pair_best_recovered": 23,
+     "pair_best_joint_extra": 2,
+     "pair_best_overlap": 0,
+     "max_combined_only": 0,
+     "available": true
+    }
+   }
+  }
+ ]
+}

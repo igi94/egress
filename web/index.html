@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Egress — Territorial Resilience Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-library="true">
+<header class="app-header">
+  <button id="openScenarios" class="header-button" type="button" aria-controls="tools" aria-pressed="false" disabled><span aria-hidden="true">▤</span> Scenarios</button>
+  <div class="brand"><span class="egress-mark" aria-hidden="true"><i></i><i></i><i></i></span> Egress</div>
+  <div class="header-actions"><a class="header-button github-link" href="https://github.com/igi94/egress" target="_blank" rel="noopener noreferrer" aria-label="Egress source code on GitHub (opens in a new tab)" title="Source code on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><button id="openShare" class="header-button share-control" type="button" aria-haspopup="dialog" aria-controls="shareDialog"><span class="share-mark" aria-hidden="true"></span> Share</button>
+</div>
+</header>
+<div id="scenarioContext" hidden></div>
+
+<main data-view="scenario">
+  <aside id="tools">
+    <div id="scnBox">
+      <div class="library-main">
+      <div class="library-utility"><button id="libraryBack" type="button" class="header-button" hidden></button><div class="header-actions library-actions"><a class="header-button github-link" href="https://github.com/igi94/egress" target="_blank" rel="noopener noreferrer" aria-label="Egress source code on GitHub (opens in a new tab)" title="Source code on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><button id="libraryShare" type="button" class="header-button share-control" aria-haspopup="dialog" aria-controls="shareDialog"><span class="share-mark" aria-hidden="true"></span> Share</button></div></div>
+      <div id="libraryHero">
+        <div class="library-brand"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="13" fill="#193550" stroke="#71b4e2" stroke-width="1.5"/><path d="M13 34V15L35 11" fill="none" stroke="#9bdcff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="34" r="4.3" fill="#9bdcff"/><circle cx="13" cy="15" r="4.3" fill="#9bdcff"/><circle cx="35" cy="11" r="4.3" fill="#ffba62"/></svg><span>Egress</span></div>
+        <p class="hero-line">Discover hidden territorial dependencies.</p>
+        <p class="hero-sub">Compare disruptions and explore recovery with connected data.</p>
+        <p class="hero-note">Powered by Relate · No AI key required</p>
+      </div>
+      <h2 id="libraryTitle" tabindex="-1">Explore a territory</h2>
+      <p class="muted" id="libraryRegion" hidden></p>
+      <div id="territories" aria-label="Territories"></div>
+      <div id="scenarios" aria-label="Scenarios" hidden></div>
+      <p id="libraryStatus" role="status"></p>
+      <button id="retryLoad" type="button" hidden>Retry</button>
+      </div>
+      <footer class="library-footer" aria-label="Credits">
+      <p class="preview-attribution">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a><span id="previewOverlayCredit" hidden> · Modeled obstacles</span>.</p>
+      <p class="preview-attribution" id="libraryCredits" hidden></p>
+      <p class="preview-attribution library-source"><a href="https://github.com/igi94/egress" target="_blank" rel="noopener noreferrer" aria-label="Egress source code on GitHub (opens in a new tab)"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Source code on GitHub</a> · Apache-2.0</p>
+      </footer>
+    </div>
+  </aside>
+
+  <section id="stage">
+    <div id="basemap" aria-hidden="true" data-status="off"></div>
+    <canvas id="map"></canvas>
+    <div id="routeLabels" aria-label="Map route options"><button type="button" id="roadRouteLabel" class="map-route-label" hidden></button><button type="button" id="roadRouteLabel2" class="map-route-label secondary-route-label" hidden></button><button type="button" id="roadRouteLabel3" class="map-route-label secondary-route-label" hidden></button><button type="button" id="railRouteLabel" class="map-route-label" hidden></button><button type="button" id="blockedRouteLabel" class="map-route-label" hidden></button></div>
+    <div id="mapLoading" role="status"><span class="loading-ring" aria-hidden="true"></span><span id="status">Loading…</span><progress id="loadBar" max="100" value="0" aria-label="Loading progress"></progress><button id="retrySimulation" type="button" hidden>Retry</button><button id="loadingLibrary" type="button" hidden>Explore territories</button></div>
+    <div id="tip" class="tip" hidden></div>
+    <div class="map-toolbar">
+      <button id="editMap" type="button" aria-controls="mapEditor" aria-expanded="false"><span class="obstacle-add" aria-hidden="true">+</span> Obstacles</button>
+      <div class="map-menus">
+        <details id="mapLegend">
+          <summary class="map-icon-button view-control" aria-label="Map legend" title="Map legend">
+            <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h12M8 12h12M8 19h12M4 5h.01M4 12h.01M4 19h.01"/></svg>
+          </summary>
+          <div class="map-options" aria-label="Legend and map display">
+            <ul class="map-symbols" aria-label="Map symbols">
+              <li class="legend-group" role="presentation">Territory</li>
+              <li><label><i class="legend-dot" style="--symbol:#82b5c5"></i><span>Buildings</span><input id="showBuildings" aria-label="Buildings" type="checkbox" checked></label></li>
+              <li><label><i class="legend-dot" style="--symbol:#f7d184"></i><span>Services and bridges</span><input id="showServices" aria-label="Services and bridges" type="checkbox" checked></label></li>
+              <li><i class="legend-dot" style="--symbol:#a4afbf"></i>Sites with no modeled road link</li>
+              <li><i class="legend-dot legend-origin"></i>Your position</li>
+              <li><i class="legend-dot legend-exit" style="--symbol:#35d07f"></i>Model exits</li>
+              <li><label><i class="legend-dot legend-transport"></i><span>Rail, ports, airports, bus</span><input id="showTransport" aria-label="Rail, ports, airports and bus" type="checkbox" checked></label></li>
+              <li class="legend-explanation">Overview markers are simplified; zoom in to see individual sites. All sites are counted in Impact.</li>
+              <li class="legend-group" role="presentation">Routes</li>
+              <li><i class="legend-line" style="--symbol:#3ea6ff"></i>Route avoiding modeled hazards · Road 1</li>
+              <li><i class="legend-line" style="--symbol:#a6db68"></i>Road corridor 2</li>
+              <li><i class="legend-line" style="--symbol:#edc16c"></i>Road corridor 3</li>
+              <li><i class="legend-line legend-exposed"></i>Route crossing a modeled hazard</li>
+              <li><i class="legend-line" style="--symbol:#d1e4f6"></i>Shared road stretch · multiple options</li>
+              <li><i class="legend-line" style="--symbol:#49e1c4"></i>Theoretical rail route (dashed exclusive road access)</li>
+              <li><i class="legend-line" style="--symbol:#49e1c4"></i>Modeled station transfer (dotted)</li>
+              <li><i class="legend-line legend-normal"></i>Normal route before obstacles</li>
+              <li class="legend-group" role="presentation">Disruptions</li>
+              <li><i class="legend-line legend-closed"></i>Closed roads</li>
+              <li><i class="legend-line" style="--symbol:#ff8a1f"></i>Fire / exposure-weighted roads</li>
+              <li><i class="legend-line" style="--symbol:#b9c4cd"></i>Hypothetical smoke footprint</li>
+              <li><i class="legend-line" style="--symbol:#cfaa78"></i>Hypothetical secondary flood damage</li>
+              <li><i class="legend-line" style="--symbol:#56c9f5"></i>Modeled flooded area</li>
+              <li><label><i class="legend-area"></i><span>Census areas with isolated roads</span><input id="showCensus" aria-label="Census areas with isolated roads" type="checkbox" checked></label></li>
+              <li><i class="legend-dot" style="--symbol:#b890ff"></i>Newly isolated sites</li>
+              <li><i class="legend-line" style="--symbol:#b890ff"></i>Roads cut off from exits</li>
+            </ul>
+            <label class="map-opacity">Basemap opacity <input id="alpha" aria-label="Basemap opacity" type="range" min="0" max="100" value="100"></label>
+          </div>
+        </details>
+      </div>
+      <div id="hint" class="hint" aria-live="polite">Tap the map to set your position.</div>
+      <button id="routeStatus" class="route-status" type="button" aria-live="polite" hidden></button>
+    </div>
+    <div id="zoomBtns" aria-label="Map navigation">
+      <button id="zin" type="button" class="view-control" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button id="zout" type="button" class="view-control" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+      <button id="zfit" type="button" class="view-control" aria-label="Center on study area" title="Center on study area"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button>
+    </div>
+    <section id="mapEditor" aria-label="Map editing tools" hidden>
+      <div class="editor-heading">
+        <div class="hazard-editor-title"><button type="button" class="ghost" id="hazardBack" aria-label="Back to obstacles" hidden>‹</button><strong id="hazardEditorTitle">Obstacles</strong></div>
+        <div class="editor-actions">
+          <button id="secondaryCancel" type="button" class="ghost" hidden>Cancel</button>
+          <button id="secondarySave" type="button" hidden>Apply</button>
+          <button id="damageApply" type="button" hidden disabled>Apply</button>
+          <button id="clearEditorHazards" type="button" class="ghost">
+            <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg>
+            Clear all
+          </button>
+          <button id="finishEdit" type="button">
+            <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+            Done
+          </button>
+        </div>
+      </div>
+      <div id="hazardChooser">
+      <p class="hazard-field-label">Add obstacle</p>
+      <div class="editor-tools" role="group" aria-label="Select map tool">
+        <button data-tool="fire" class="tool" aria-pressed="false"><span class="tool-icon" aria-hidden="true">🔥</span>Fire</button>
+        <button data-tool="flood" class="tool" aria-pressed="false"><span class="tool-icon" aria-hidden="true">🌊</span>Flood</button>
+        <button data-tool="zone" class="tool" aria-pressed="false"><span class="tool-icon" aria-hidden="true">⛔</span>Closed area</button>
+        <button data-tool="road" class="tool" aria-pressed="false"><span class="tool-icon" aria-hidden="true">🚧</span>Roadblock</button>
+      </div>
+      </div>
+      <p id="hazardEditorHint" class="muted small" role="status"></p>
+      <div id="shapeControl" class="editor-tools shape-tools" role="group" aria-label="Area shape" hidden>
+        <button data-shape="circle" class="tool active" type="button" aria-pressed="true">Circle</button>
+        <button data-shape="polygon" class="tool" type="button" aria-pressed="false">Polygon</button>
+        <button data-shape="curve" class="tool" type="button" aria-pressed="false">Curved area</button>
+      </div>
+      <div id="shapeDraftControls" class="editor-tools shape-tools" hidden><button type="button" id="undoShapePoint">Undo point</button><button type="button" id="closeShape">Apply area</button></div>
+      <label id="radiusControl" class="slider" hidden>Radius <b id="radiusVal">450 m</b>
+        <input id="radius" type="range" min="150" max="1500" step="50" value="450">
+      </label>
+      <div id="selectedHazard" class="editor-heading" hidden>
+        <span id="selectedHazardName"></span>
+        <button id="inspectHazard" type="button">Dependencies</button>
+        <button id="removeSelected" type="button">Remove</button>
+      </div>
+      <label id="selectedRadiusControl" class="slider" hidden>Obstacle radius <b id="selectedRadiusValue"></b>
+        <input id="selectedRadius" type="range" min="150" max="1500" step="50">
+      </label>
+      <div id="secondarySource" class="secondary-source" hidden><span id="secondarySourceLabel"></span><button id="secondaryParent" type="button" class="ghost" hidden>View source</button></div>
+      <button id="secondaryEffects" type="button" class="ghost" hidden>Secondary effects</button>
+      <label id="secondaryDamageRadiusLabel" class="slider" hidden>Radius <b id="secondaryDamageRadiusValue">450 m</b><input id="secondaryDamageRadius" type="range" min="150" max="1500" step="50" value="450"></label>
+      <div id="secondaryPlacement" hidden><span id="secondaryPlacementText" hidden></span><button id="secondaryCancelPlacement" type="button" class="ghost" hidden>Cancel</button></div>
+      <div id="placementConfirm" class="hazard-placement-actions" hidden><button type="button" id="cancelPlacement" class="ghost">Cancel</button><button type="button" id="applyPlacement">Apply obstacle</button></div>
+<section id="secondaryDialog" aria-label="Secondary effects" hidden>
+  <div class="secondary-dialog-body">
+    <p id="secondaryDialogContext" class="secondary-context" hidden></p>
+    <div id="secondarySmokePanel" hidden>
+      <input id="secondaryDirection" type="hidden" value="45">
+      <div class="smoke-aim-row">
+        <button id="smokeTurnLeft" type="button" class="ghost" aria-label="Rotate smoke 45 degrees counterclockwise">↶</button>
+        <div class="smoke-direction"><span id="smokeArrow" aria-hidden="true">↑</span><div><output id="secondaryDirectionValue" aria-live="polite">NE · 45°</output><small>Tap map to aim &amp; set distance</small></div></div>
+        <button id="smokeTurnRight" type="button" class="ghost" aria-label="Rotate smoke 45 degrees clockwise">↷</button>
+      </div>
+      <div class="smoke-sliders">
+        <div><label class="hazard-range-label" for="secondaryDistance">Distance <output id="secondaryDistanceValue" for="secondaryDistance">2,000 m</output></label><input id="secondaryDistance" type="range" min="200" max="5000" step="100" value="2000"></div>
+        <div><label class="hazard-range-label" for="secondaryWidth">Width <output id="secondaryWidthValue" for="secondaryWidth">800 m</output></label><input id="secondaryWidth" type="range" min="100" max="3000" step="100" value="800"></div>
+      </div>
+      <div class="smoke-weight"><span>Exposure</span><input type="hidden" id="secondaryIntensity" value="0.5"><div class="hazard-segmented" role="group" aria-label="Relative exposure weight"><button type="button" data-smoke-intensity="0.25" aria-pressed="false">Low</button><button type="button" data-smoke-intensity="0.5" aria-pressed="true">Medium</button><button type="button" data-smoke-intensity="1" aria-pressed="false">High</button></div></div>
+      <p class="secondary-note">Hypothetical route-cost weight, not a weather forecast.</p>
+      <button type="button" id="secondaryRemoveSmoke" class="ghost" hidden>Remove smoke</button>
+    </div>
+    <div id="secondaryFloodPanel" hidden>
+      <div class="damage-tools" role="group" aria-label="Add persistent flood damage">
+        <button type="button" class="tool" data-damage-type="bridge_damage"><span aria-hidden="true">🌉</span>Road / bridge</button>
+        <button type="button" class="tool" data-damage-type="landslide"><span aria-hidden="true">⛰️</span>Landslide</button>
+        <button type="button" class="tool" data-damage-type="debris"><span aria-hidden="true">🪨</span>Debris</button>
+      </div>
+      <p class="secondary-note">Assumed damage remains after the water recedes.</p>
+      <div id="secondaryDamageList" hidden></div>
+    </div>
+    <p id="secondaryError" role="status" class="bad small" hidden></p>
+  </div>
+</section>
+    </section>
+
+    <div id="mapPreview" class="hypothetical" hidden>
+      <strong id="mapPreviewLabel"></strong>
+      <small id="mapPreviewKey"></small>
+      <button id="closePreview" type="button">Close preview</button>
+    </div>
+    <button id="evidenceReturn" type="button" hidden>‹ Back to evidence</button>
+    <div id="legend"><span id="scale"><i></i><b></b></span></div>
+    <div id="studyLabel"><span id="studyName"></span></div>
+    <div id="attr"></div>
+  </section>
+
+  <section id="graphView" aria-label="Graph">
+    <div id="roadGraph" tabindex="0" role="region" aria-label="Territorial relationship network"></div>
+    <div class="relation-key" aria-label="Graph states"><span title="Fastest way out from your position"><i class="graph-route-key" style="--state:#3ea6ff"></i>Route 1 · fastest</span><span title="Alternative way out"><i class="graph-route-key" style="--state:#a6db68"></i>Route 2</span><span title="Alternative way out"><i class="graph-route-key" style="--state:#edc16c"></i>Route 3</span><span title="Theoretical road–rail route"><i class="graph-route-key" style="--state:#49e1c4"></i>Rail</span><span><i style="--state:#ff6476"></i>Closed road</span><span title="No road out of the study area"><i style="--state:#bb95f5"></i>Cut off</span><span><i style="--state:#ffad66"></i>Obstacle</span><span><i style="--state:#778a9f"></i>Open roads, buildings &amp; services</span></div>
+    <div id="graphZoomBtns" aria-label="Graph navigation">
+      <button id="graphZoomIn" type="button" class="view-control" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button id="graphZoomOut" type="button" class="view-control" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+      <button id="fitRelations" type="button" class="view-control" aria-label="Fit graph" title="Fit graph"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button>
+    </div>
+    <p id="graphLoading" role="status" hidden>Loading graph…</p>
+    <section id="graphFallback" hidden aria-label="Explore territorial relationships">
+      <header><h2>Explore connections</h2><p class="muted small">The visual graph is unavailable on this device. The mapped network and its evidence are still available here.</p><button id="graphRetry" type="button" class="graph-list-button">Retry visual graph</button></header>
+      <div id="graphFallbackControls"><label for="graphFallbackKind">Element type</label><select id="graphFallbackKind"><option value="hazard">Obstacles</option><option value="asset">Buildings and services</option><option value="transport">Transport sites</option><option value="exit">Roads out of the study area</option><option value="zone">Census areas</option><option value="stretch">Roads</option><option value="junction">Road junctions</option><option value="rail">Rail nodes</option></select><label for="graphFallbackSearch">Find an element</label><input id="graphFallbackSearch" type="search" placeholder="Name or identifier"></div>
+      <div id="graphFallbackList"></div><div id="graphFallbackDetail" hidden></div>
+    </section>
+    <section id="dependencyGraph" aria-label="Selected element" aria-live="polite" hidden>
+      <button id="dismissGraphTip" type="button" aria-label="Close selection">×</button>
+      <div id="graphTipContent"></div>
+      <button id="graphMore" type="button">Details <span aria-hidden="true">›</span></button>
+    </section>
+  </section>
+
+  <aside id="panel">
+    <div id="impactSidebar">
+      <div class="desktop-panel-bar"><strong>Impact</strong><div><button id="expand-impact" type="button" aria-pressed="false" aria-label="Expand impact panel"><span>Expand</span></button><button id="close-impact" type="button" aria-label="Close impact panel">×</button></div></div>
+      <section id="impactContent" aria-label="Impact">
+        <header class="impact-heading"><div><h1>Impact</h1><p id="impactContext" class="muted small"></p></div><span class="impact-model-label">Model simulation</span></header>
+        <section class="impact-overview" aria-labelledby="territorialTitle">
+          <h2 id="territorialTitle">Access lost</h2>
+          <div id="impactFinding" aria-live="polite"></div><div id="impactServiceSummary"></div>
+          <button type="button" class="impact-link" data-impact-panel="territory">Affected sites &amp; data <span aria-hidden="true">›</span></button>
+        </section>
+        <section id="resilienceCard" class="impact-resilience" aria-labelledby="resilienceTitle">
+          <h2 id="resilienceTitle">Potential recovery</h2><p class="impact-section-note">If obstacles were removed in the model</p>
+          <div id="resilienceBody"></div>
+          <div id="secondaryImpact" hidden></div>
+        </section>
+        <section class="impact-route" aria-labelledby="routeTitle">
+          <h2 id="routeTitle">From your selected starting point</h2>
+          <div id="mobilityFinding"></div>
+          <div id="impactDependencyFinding"></div>
+          <button type="button" class="impact-link" data-impact-panel="mobility">Routes &amp; transport details <span aria-hidden="true">›</span></button>
+        </section>
+        <footer class="impact-footer"><p>Exploratory model, not emergency guidance.</p><button type="button" class="impact-link" data-impact-panel="analysis" id="impactAnalysisTools" hidden>Analysis tools &amp; history <span aria-hidden="true">›</span></button></footer>
+      </section>
+    </div>
+    <section id="aiCard" aria-label="Assistant">
+      <div class="desktop-panel-bar"><strong><span aria-hidden="true">✧</span> Assistant</strong><div><button id="expand-assistant" type="button" aria-pressed="false" aria-label="Expand assistant panel"><span>Expand</span></button><button id="close-assistant" type="button" aria-label="Close assistant panel">×</button></div></div>
+      <div class="ai-chat-toolbar"><span id="aiChatTitle">New conversation</span><button type="button" id="aiHistory" aria-haspopup="dialog" aria-label="Chat history"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2"/></svg>History</button><button type="button" id="aiNewChat" aria-label="New chat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg>New chat</button></div>
+      <p id="aiArchiveNotice" role="status" class="muted small" hidden></p>
+      <p id="aiArchiveReadOnly" role="status" class="muted small" hidden>Saved conversation · read only. To continue, use its original scenario and provider, or start a new chat.</p>
+      <p id="assistantNotice" role="status" hidden>Scenario changed. Previous answers refer to the earlier setup.</p>
+      <p id="assistantRestoredNotice" class="muted small" role="status" hidden>Previous messages restored. Ask again for live charts, evidence and map previews.</p>
+      <div id="aiThread">
+        <div id="aiOut" role="log" aria-label="Conversation"></div>
+        <div id="aiWelcome">
+          <h3 id="aiGuideTitle">Explore this scenario</h3><p class="muted assistant-intro">Choose a question. Results come from the current simulation, without an external AI request.</p>
+          <div class="chat-starters">
+            <button type="button" class="aiChip" data-intent="impact">What is affected?</button>
+            <button type="button" class="aiChip" data-intent="route">How has my route changed?</button>
+            <button type="button" class="aiChip" data-intent="single">Which single obstacle restores the most road access?</button>
+            <button type="button" class="aiChip" id="pairQuestion" data-intent="pair_recovery">Which two obstacles restore the most building access when removed?</button>
+            <button type="button" class="aiChip" id="combinedQuestion" data-intent="combined">Do these obstacles have combined effects?</button>
+            <button type="button" class="aiChip" data-intent="transport">What transport alternatives exist?</button>
+            <button type="button" class="aiChip" data-intent="shared" hidden>Which alternatives share infrastructure?</button>
+            <details class="guided-more"><summary>More questions</summary><div class="chat-starters">
+              <button type="button" class="aiChip" data-intent="flood_phases" hidden>What remains after the water recedes?</button>
+              <button type="button" class="aiChip" data-intent="area_access">Which areas have better modeled exit access?</button>
+            <button type="button" class="aiChip" data-intent="services">Which essential services are affected?</button>
+              <button type="button" class="aiChip" data-intent="critical">Which roads are critical?</button>
+              <button type="button" class="aiChip" data-intent="dependency">Inspect a mapped dependency</button>
+            </div></details>
+          </div>
+        </div>
+      </div>
+      <p id="assistantSaveNotice" class="muted small" role="status" hidden></p>
+      <p id="assistantModeVisible" class="muted small" role="status">Local analysis · No API key needed</p>
+      <form id="aiForm">
+        <div class="assistant-composer">
+        <button id="aiSettings" type="button" aria-label="Assistant settings" title="Assistant settings" aria-haspopup="dialog"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2 2m8.8 8.8 2 2m0-12.8-2 2m-8.8 8.8-2 2"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></button>
+        <button id="aiConnect" type="button">Connect AI for free-form questions</button>
+        <input id="aiQ" hidden disabled type="text" aria-label="Message" placeholder="Ask about this scenario…" maxlength="2000" autocomplete="off" enterkeyhint="send">
+        <button id="aiGo" hidden type="submit" aria-label="Send message" title="Send message"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+        </div>
+      </form>
+    </section>
+  </aside>
+  <div id="resize-impact" class="workspace-grip" role="separator" aria-label="Resize Impact panel" aria-orientation="vertical" aria-valuemin="300" aria-valuemax="620" aria-valuenow="360" tabindex="0"></div>
+  <div id="resize-assistant" class="workspace-grip" role="separator" aria-label="Resize Assistant panel" aria-orientation="vertical" aria-valuemin="300" aria-valuemax="620" aria-valuenow="400" tabindex="0"></div>
+</main>
+<nav id="mobileNav" aria-label="Simulator views">
+  <div id="centralViewSwitch" role="group" aria-label="Central visualization">
+  <button type="button" data-view="map" aria-pressed="true" aria-controls="stage">
+    <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>
+    <span>Map</span>
+  </button>
+  <button type="button" data-view="graph" aria-pressed="false" aria-controls="graphView">
+    <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7.5 9.5 8-4m-8 8 8 5"/><circle cx="5" cy="12" r="3"/><circle cx="18" cy="4.5" r="2.5"/><circle cx="18" cy="19.5" r="2.5"/></svg>
+    <span>Graph</span>
+  </button>
+  </div>
+  <button type="button" data-view="impact" aria-controls="impactSidebar" aria-pressed="false">
+    <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19h18M6 15v-3m6 3V8m6 7V4"/></svg>
+    <span>Impact</span>
+  </button>
+  <button type="button" data-view="assistant" aria-controls="aiCard" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="nav-icon assistant-spark" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3.2 C12.55 6.1 13.85 7.45 16.8 8 C13.85 8.55 12.55 9.9 12 12.8 C11.45 9.9 10.15 8.55 7.2 8 C10.15 7.45 11.45 6.1 12 3.2Z" fill="currentColor"/><path d="M18.7 5.4 C18.95 6.55 19.45 7.05 20.6 7.3 C19.45 7.55 18.95 8.05 18.7 9.2 C18.45 8.05 17.95 7.55 16.8 7.3 C17.95 7.05 18.45 6.55 18.7 5.4Z" fill="currentColor"/><path d="M6 14.6 C6.3 15.95 6.9 16.55 8.25 16.85 C6.9 17.15 6.3 17.75 6 19.1 C5.7 17.75 5.1 17.15 3.75 16.85 C5.1 16.55 5.7 15.95 6 14.6Z" fill="currentColor"/></svg>
+    <span>Assistant</span>
+  </button>
+</nav>
+
+<dialog id="impactDetailsDialog" aria-labelledby="impactDetailsTitle">
+  <header class="impact-dialog-head"><h2 id="impactDetailsTitle">Details</h2><button type="button" id="closeImpactDetails" aria-label="Close details">×</button></header>
+  <div class="impact-dialog-body">
+    <section data-impact-detail="territory" hidden>
+      <p id="impactConclusion" class="impact-conclusion"></p><p class="muted small">Compared with the unobstructed network.</p>
+          <dl class="impact-metrics" id="siteMetrics">
+            <div><dt>Buildings cut off</dt><dd id="buildingImpact">–</dd></div>
+            <div><dt>Services cut off</dt><dd id="serviceImpact">–</dd></div>
+            <div><dt>Sites losing responder access</dt><dd id="responderImpact">–</dd></div>
+            <div><dt>Affected census areas</dt><dd id="zoneImpact">–</dd></div>
+          </dl>
+          <p class="muted small">Buildings and services: loss of road access to model exits.</p>
+          <p id="noSiteImpact" class="muted small" hidden>No new loss of access at mapped sites.</p>
+          <div id="populationContext" class="population-context"></div>
+        <section class="impact-services" aria-labelledby="essentialTitle">
+          <h2 id="essentialTitle">Essential services</h2>
+          <p class="impact-baseline muted">Mapped sites losing road access</p>
+          <details class="impact-details"><summary id="serviceListToggle">Service access details</summary><dl id="serviceAccessStats"></dl></details>
+        </section>
+        <details class="impact-details impact-method">
+          <summary>Sources &amp; methodology</summary>
+          <p class="muted platform-notice">Egress is a territorial resilience and dependency analysis platform. Its simulations are intended for exploratory analysis and hypothetical scenario assessment, not for operational emergency response or real-world evacuation decisions.</p>
+          <p class="muted">Buildings and services can overlap. Travel times are free-flow model estimates.</p>
+          <p class="impact-row"><span>Road nodes losing exit access</span><strong id="isolatedCount">–</strong></p>
+          <p id="impactStats" class="muted"></p><p id="assetStats" class="muted"></p>
+          <p id="populationStats" class="muted"></p><div id="impactScenarioMeta"></div>
+          <div id="gstats" class="muted"></div><div id="scenarioMeta" class="muted"></div><div id="qlog" class="mono" hidden></div>
+          <ul id="impactSources"></ul>
+        </details>
+
+    </section>
+    <section data-impact-detail="mobility" hidden>
+          <div id="routeCard"></div>
+          <details id="routeDisclosure" class="impact-details" hidden><summary>Route details</summary><div id="routeDetails"></div></details>
+        <section id="exitsCard" class="impact-exits" aria-labelledby="exitsSummary">
+          <h2 id="exitsSummary">Model exits</h2>
+          <p id="exitContext" class="muted small"></p>
+          <details class="impact-details"><summary id="exitListToggle">All mapped exits</summary><ol id="exits"></ol></details>
+          <p class="muted small">Modeled access, not verified safe destinations.</p>
+        </section>
+        <section id="transportCard" class="impact-transport" aria-labelledby="transportTitle">
+          <h2 id="transportTitle">Other transport infrastructure</h2>
+          <p class="impact-baseline muted">Mapped rail, port, air and bus infrastructure compared with the modeled hazards.</p>
+          <div id="transportBody"></div>
+          <p class="muted small">Theoretical availability only: services, timetables, capacity and permission to use a site are unknown.</p>
+        </section>
+
+    </section>
+    <section data-impact-detail="analysis" hidden><div id="impactAnalysisBody"></div></section>
+  </div>
+</dialog>
+<dialog id="aiHistoryDialog" aria-labelledby="aiHistoryTitle">
+  <header class="impact-dialog-head"><h2 id="aiHistoryTitle">Chat history</h2><button type="button" id="aiHistoryClose" aria-label="Close chat history">×</button></header>
+  <div class="impact-dialog-body"><div class="ai-history-content">
+    <button type="button" id="aiHistoryNew">+ New chat</button>
+    <p class="muted small">Saved on this browser only. Up to 40 recent chats, 20 exchanges each. API keys are not included.</p>
+    <p id="aiHistoryEmpty" class="muted">No saved conversations yet.</p>
+    <div id="aiHistoryList"></div>
+    <button type="button" id="aiHistoryClear" class="ghost">Delete all chats</button>
+  </div></div>
+</dialog>
+<dialog id="aiSettingsDialog" aria-labelledby="aiSettingsTitle">
+  <header class="impact-dialog-head"><h2 id="aiSettingsTitle">Assistant settings</h2><button type="button" id="aiSettingsClose" aria-label="Close without saving">×</button></header>
+  <div class="impact-dialog-body"><div class="ai-settings-body">
+    <p id="assistantMode" class="ai-settings-mode" role="status">Local scenario checks</p>
+    <label for="aiProvider">Provider</label>
+    <select id="aiProvider"><option value="openai" selected>OpenAI · GPT-6 Luna</option><option value="anthropic">Anthropic · Claude Haiku 5.5</option><option value="local">Local analysis (no API)</option></select>
+    <label id="aiKeyLabel" for="aiKey">OpenAI API key</label>
+    <input id="aiKey" class="secret-field" type="text" inputmode="text" placeholder="Paste your key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">
+    <p id="aiProviderNotice" class="muted small">Personal keys stay in this browser tab session.</p>
+    <div class="ai-settings-actions">
+      <button type="button" id="aiSaveKey" class="act">Save</button>
+      <button type="button" id="aiCancelSettings" class="ghost">Cancel</button>
+    </div>
+    <p id="aiSaveStatus" class="ai-save-status" role="status" aria-live="polite"></p>
+    <section class="ai-settings-more" aria-label="Clear data">
+      <h3>Clear data</h3>
+      <button type="button" id="aiClearConversation" class="ghost">Clear conversation</button>
+      <button type="button" id="aiForgetKey" class="ghost">Remove selected provider key</button>
+      <button type="button" id="aiForgetKeys" class="ghost">Forget all saved keys</button>
+    </section>
+  </div></div>
+</dialog>
+
+<dialog id="analysisDialog" aria-labelledby="evTitle"><section id="resilienceEvidence" aria-label="Resilience evidence" hidden></section></dialog>
+<dialog id="graphDetails" aria-labelledby="graphDetailTitle">
+  <header class="impact-heading"><div><p id="graphDetailType" class="muted small"></p><h2 id="graphDetailTitle"></h2></div><form method="dialog"><button class="dialog-close" type="submit" aria-label="Close details">×</button></form></header>
+  <div id="graphDetailContent"></div><div id="graphConnected"></div>
+  <button id="dependencyMap" type="button" class="ghost">Show on map</button>
+  <details class="graph-evidence-details"><summary>Source &amp; limitations</summary><div id="graphEvidenceContent"></div></details>
+</dialog>
+
+<dialog id="shareDialog" aria-labelledby="shareTitle">
+  <header class="impact-heading">
+    <h2 id="shareTitle">Share this setup</h2>
+    <form method="dialog"><button type="submit" class="dialog-close" aria-label="Close share">×</button></form>
+  </header>
+  <p id="shareDescription">Share the current position and obstacles.</p>
+  <label for="shareUrl" class="muted">Link to this setup</label>
+  <input id="shareUrl" type="url" readonly>
+  <button id="copyShare" type="button" class="act">Copy link</button>
+  <p id="shareStatus" role="status"></p>
+</dialog>
+
+<script type="module" src="library.js"></script>
+</body>
+</html>
