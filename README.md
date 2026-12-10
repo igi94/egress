@@ -76,6 +76,8 @@ Relate is the embedded graph database that connects the simulation's entities an
 - **Inspectable results:** users can inspect relevant paths and members, copy executed queries with parameters and preview hypothetical changes without mutating the scenario.
 - **Native portability:** three native territory databases and one complete analysis database are included as `.rl` files for independent inspection.
 
+**Relate mode: single file.** Each territory is a self-contained graph, so it ships as one `.rl` file: `databases/paradise.rl`, `databases/villasimius.rl` and `databases/monterosso.rl`, plus one saved Monterosso analysis in `databases/analysis/monterosso-combined-disruption.rl`. These files can be opened read-only with the official `relate-db` Python package, without the app, a server or an AI key ([how to check them](docs/JUDGES_DATABASES.md)). In the browser, the same graph is rebuilt in memory with Relate WebAssembly and checked against these files on 26 parity queries per territory.
+
 ```mermaid
 flowchart LR
  H[Hazard] -->|BLOCKS| S[Closure segment]
