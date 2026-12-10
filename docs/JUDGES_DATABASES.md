@@ -18,11 +18,18 @@ for row in db.execute("MATCH (j:Junction) RETURN count(j) AS junctions"):
 PY
 ```
 
-Official CLI (separate install from [relatedb.ai/docs/get-started/install](https://relatedb.ai/docs/get-started/install/)); the commands below follow its documented flags and were **not** run by the author: the official CLI binary could not be installed in the verification environment (the installer downloads and runs an external binary, and that step was not authorised), so every check was done through the official Python package `relate-db` 1.5.0, which uses the same native engine:
+Official CLI (separate install from [relatedb.ai/docs/get-started/install](https://relatedb.ai/docs/get-started/install/)). Checked by the author on 2026-12-10 on macOS (arm64) with the official installer, which verifies the release signature; it installed **relate v1.6.0**:
 
 ```sh
-relate --database databases/villasimius.rl --read-only --mode table 'MATCH (j:Junction) RETURN count(j) AS junctions'
+curl -sSfL https://relatedb.ai/install.sh | bash
+export PATH="$HOME/.local/bin:$PATH"
+relate --database databases/villasimius.rl --read-only --mode table 'MATCH (e:Exit) RETURN count(e) AS exits'
+# exits: 5
+relate --database databases/monterosso.rl --read-only --mode table 'MATCH (j:Junction) RETURN count(j) AS junctions'
+# junctions: 20101
 ```
+
+The files were written with `relate-db` 1.5.0, the version the web app vendors and the verification scripts pin; the 1.6.0 CLI opens them read-only and returns the same counts. The scripted checks below require the pinned 1.5.0 Python package.
 
 To check you have the intended bytes: `shasum -a 256 databases/*.rl` and compare with `databases/index.json`; `python scripts/build_territory_dbs.py --verify-only` re-runs 26 read-only parity queries per file (22 on the base graph, 4 on the transport layer).
 

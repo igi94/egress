@@ -58,7 +58,7 @@ python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements-stores.tx
 # → "recovered": 255, "overlap": 235
 ```
 
-More queries and the full scenario replay (12/12 scenarios, Node.js 22+): [database guide](docs/JUDGES_DATABASES.md).
+With the [official `relate` CLI](https://relatedb.ai/docs/get-started/install/) (checked with v1.6.0): `relate --database databases/villasimius.rl --read-only --mode table 'MATCH (e:Exit) RETURN count(e) AS exits'` returns 5. More queries and the full scenario replay (12/12 scenarios, Node.js 22+): [database guide](docs/JUDGES_DATABASES.md).
 
 ## Two obstacles. One shared dependency.
 
