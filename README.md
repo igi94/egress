@@ -9,7 +9,7 @@
 A graph-powered territorial resilience simulator.<br>
 Explore disaster impacts, uncover shared dependencies and compare hypothetical recovery strategies.
 
-**[Launch interactive demo](https://igi94.github.io/egress/) · [3-minute judge walkthrough](docs/JUDGES_WALKTHROUGH.md) · [Architecture & Cypher](docs/ARCHITECTURE_AND_QUERIES.md)**
+**[Launch interactive demo](https://igi94.github.io/egress/) · [3-minute judge walkthrough](docs/JUDGES_WALKTHROUGH.md) · [Verify Relate in 60 seconds](#verify-relate-in-60-seconds) · [Architecture & Cypher](docs/ARCHITECTURE_AND_QUERIES.md)**
 
 No installation · No account · No API key required for core features
 
@@ -36,6 +36,29 @@ Egress makes these relationships visible. Place a fire, flood or closure on a re
 Wait for **Ready** after selecting a scenario. Open **Assistant** and choose a suggested question for a local, evidence-backed answer without an AI key.
 
 [Full walkthrough for judges →](docs/JUDGES_WALKTHROUGH.md)
+
+## Verify Relate in 60 seconds
+
+The persistent Relate stores are in the repository. Open them with the official `relate-db` Python package; no app, server or AI key is needed.
+
+```sh
+git clone https://github.com/igi94/egress.git && cd egress
+python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements-stores.txt   # relate-db 1.5.0
+
+# 1. Query a native store directly (read-only)
+.venv/bin/python -c "import relate; db=relate.connect('databases/villasimius.rl', read_only=True); print(list(db.execute('MATCH (e:Exit)-[:AT]->(j:Junction) RETURN count(e) AS exits')))"
+# → [{'exits': 5}]
+
+# 2. Re-run the 26 parity queries on all three territory stores
+.venv/bin/python scripts/build_territory_dbs.py --verify-only
+# → Read-only verification passed: paradise.rl / villasimius.rl / monterosso.rl
+
+# 3. Ask the saved Monterosso analysis which pair of removals restores the most buildings
+.venv/bin/python scripts/query_analysis_db.py --query rank_restoration_pairs --param metric=buildings --param limit=5
+# → "recovered": 255, "overlap": 235
+```
+
+More queries and the full scenario replay (12/12 scenarios, Node.js 22+): [database guide](docs/JUDGES_DATABASES.md).
 
 ## Two obstacles. One shared dependency.
 

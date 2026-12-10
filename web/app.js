@@ -2480,7 +2480,7 @@ function currentFloodComparison(){if(secondaryImpactEpoch!==hazardEpoch){seconda
 function renderSecondaryImpact(info){
   const box=$("#secondaryImpact"),effects=info.secondary_effects?.effects??[],comparison=currentFloodComparison(),smoke=effects.filter(h=>h.type==="smoke");
   box.hidden=!effects.length;if(box.hidden){box.innerHTML="";return;}
-  let content=smoke.length?'<p class="impact-secondary">'+smoke.length+' modeled smoke footprint(s). Exposure changes route weighting, not hard accessibility or free-flow time.</p>':"";
+  let content=smoke.length?'<p class="impact-secondary">'+(smoke.length===1?'1 modeled smoke footprint':smoke.length+' modeled smoke footprints')+'. Exposure changes route weighting, not hard accessibility or free-flow time.</p>':"";
   if(comparison?.phases){const rows=comparison.phases,hasBuildings=rows.every(p=>p.buildings_lost!==null),values=rows.map(p=>hasBuildings?p.buildings_lost:p.effects.isolated_junctions),max=Math.max(1,...values);content+='<h3>After the water recedes</h3><p class="muted small">'+(hasBuildings?"Mapped buildings without baseline road access":"Newly isolated road nodes")+' · other obstacles unchanged</p>'+rows.map((p,i)=>'<div class="secondary-phase"><div><span>'+esc(p.phase)+'</span><strong>'+values[i].toLocaleString()+'</strong></div><div class="impact-loss-track"><i style="width:'+(100*values[i]/max)+'%"></i></div></div>').join("")+'<p class="muted small">Hypothetical repair states; no duration or physical failure predicted.</p>';}
   box.innerHTML=content;
 }
